@@ -208,5 +208,79 @@ window.QUIZZES = {
       a: 1,
       e: "Since $\\sec^{2}\\sqrt{t} = 1 + \\tan^{2}\\sqrt{t}$, we have $y = x^{2} - 1$. Then $y' = 2x$ and $y'' = 2$, a constant."
     }
+  ],
+  ch4: [
+    {
+      q: "Find $\\lim\\limits_{x \\to 0}\\dfrac{\\sin 3x}{x}$.",
+      o: ["$0$", "$1$", "$3$", "$\\dfrac{1}{3}$"],
+      a: 2,
+      e: "Substitution gives $\\dfrac{0}{0}$. Differentiate top and bottom: $\\dfrac{3\\cos 3x}{1} \\to 3$."
+    },
+    {
+      q: "Find $\\lim\\limits_{x \\to 0}\\dfrac{e^{2x} - 1}{x}$.",
+      o: ["$0$", "$1$", "$2$", "$e^{2}$"],
+      a: 2,
+      e: "$\\dfrac{0}{0}$ at $x = 0$. The rule gives $\\dfrac{2e^{2x}}{1} \\to 2$."
+    },
+    {
+      q: "Find $\\lim\\limits_{x \\to 0}\\dfrac{1 - \\cos x}{x^{2}}$.",
+      o: ["$0$", "$\\dfrac{1}{2}$", "$1$", "$2$"],
+      a: 1,
+      e: "First application gives $\\dfrac{\\sin x}{2x}$, still $\\dfrac{0}{0}$. Second gives $\\dfrac{\\cos x}{2} \\to \\dfrac{1}{2}$."
+    },
+    {
+      q: "Find $\\lim\\limits_{x \\to 0}\\dfrac{\\sqrt{x + 9} - 3}{x}$.",
+      o: ["$\\dfrac{1}{3}$", "$\\dfrac{1}{6}$", "$6$", "$0$"],
+      a: 1,
+      e: "$\\dfrac{0}{0}$. The derivative of the top is $\\dfrac{1}{2\\sqrt{x + 9}}$, so the limit is $\\dfrac{1}{2(3)} = \\dfrac{1}{6}$."
+    },
+    {
+      q: "Find $\\lim\\limits_{x \\to 0}\\dfrac{\\tan x - x}{x^{3}}$.",
+      o: ["$\\dfrac{1}{3}$", "$\\dfrac{1}{2}$", "$1$", "$0$"],
+      a: 0,
+      e: "Three applications: $\\dfrac{\\sec^2 x - 1}{3x^{2}}$, then $\\dfrac{2\\sec^2 x\\tan x}{6x}$, then $\\dfrac{1}{3}$ once $\\sec^2 x \\to 1$ and $\\dfrac{\\tan x}{x} \\to 1$."
+    },
+    {
+      q: "Find $\\lim\\limits_{x \\to 1}\\dfrac{\\ln x}{x - 1}$.",
+      o: ["$0$", "$1$", "$e$", "The limit does not exist"],
+      a: 1,
+      e: "$\\dfrac{0}{0}$. The rule gives $\\dfrac{1/x}{1} \\to 1$."
+    },
+    {
+      q: "Find $\\lim\\limits_{x \\to 0^{+}} x^{x}$.",
+      o: ["$0$", "$1$", "$e$", "The limit does not exist"],
+      a: 1,
+      e: "A $0^{0}$ form. Take logarithms: $\\ln y = x\\ln x \\to 0$, so $y \\to e^{0} = 1$."
+    },
+    {
+      q: "Find $\\lim\\limits_{x \\to 0^{+}}(\\sin x)^{x}$.",
+      o: ["$0$", "$1$", "$e$", "$\\dfrac{1}{e}$"],
+      a: 1,
+      e: "A $0^{0}$ form. $\\ln y = x\\ln(\\sin x) = \\dfrac{\\ln(\\sin x)}{1/x}$, and the rule sends this to $0$, so $y \\to 1$."
+    },
+    {
+      q: "Find $\\lim\\limits_{x \\to \\infty}\\left(1 + \\dfrac{2}{x}\\right)^{x}$.",
+      o: ["$1$", "$e$", "$e^{2}$", "$2e$"],
+      a: 2,
+      e: "A $1^{\\infty}$ form. $\\ln y = x\\ln\\left(1 + \\dfrac{2}{x}\\right) \\to 2$, so the limit is $e^{2}$."
+    },
+    {
+      q: "Find $\\lim\\limits_{x \\to \\infty}x^{2}e^{-x}$.",
+      o: ["$0$", "$1$", "$\\infty$", "$2$"],
+      a: 0,
+      e: "Write it as $\\dfrac{x^{2}}{e^{x}}$, an $\\dfrac{\\infty}{\\infty}$ form. Two applications give $\\dfrac{2}{e^{x}} \\to 0$."
+    },
+    {
+      q: "Find $\\lim\\limits_{x \\to 0}\\dfrac{x - \\sin x}{x^{3}}$.",
+      o: ["$\\dfrac{1}{6}$", "$\\dfrac{1}{3}$", "$\\dfrac{1}{2}$", "$1$"],
+      a: 0,
+      e: "Three applications: $\\dfrac{1 - \\cos x}{3x^{2}}$, then $\\dfrac{\\sin x}{6x}$, then $\\dfrac{\\cos x}{6} \\to \\dfrac{1}{6}$."
+    },
+    {
+      q: "Find $\\lim\\limits_{x \\to 0}\\dfrac{e^{x} - 1 - x}{x^{2}}$.",
+      o: ["$0$", "$\\dfrac{1}{2}$", "$1$", "$2$"],
+      a: 1,
+      e: "$\\dfrac{0}{0}$. First: $\\dfrac{e^{x} - 1}{2x}$, still $\\dfrac{0}{0}$. Second: $\\dfrac{e^{x}}{2} \\to \\dfrac{1}{2}$."
+    }
   ]
 };
