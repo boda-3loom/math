@@ -356,5 +356,79 @@ window.QUIZZES = {
       a: 0,
       e: "Write $\\cos^{3}x = \\cos x(1 - \\sin^{2}x)$ and substitute $u = \\sin x$: $\\displaystyle\\int (1 - u^{2})du = u - \\dfrac{u^{3}}{3} + c$."
     }
+  ],
+  ch6: [
+    {
+      q: "Evaluate $\\displaystyle\\int_{0}^{2} (x^{2} + 1)\\,dx$.",
+      o: ["$\\dfrac{14}{3}$", "$\\dfrac{8}{3}$", "$\\dfrac{10}{3}$", "$6$"],
+      a: 0,
+      e: "$\\left[\\dfrac{x^{3}}{3} + x\\right]_{0}^{2} = \\dfrac{8}{3} + 2 = \\dfrac{14}{3}$."
+    },
+    {
+      q: "Evaluate $\\displaystyle\\int_{0}^{\\pi} \\sin x\\,dx$.",
+      o: ["$0$", "$1$", "$2$", "$\\pi$"],
+      a: 2,
+      e: "$\\left[-\\cos x\\right]_{0}^{\\pi} = -\\cos\\pi + \\cos 0 = 1 + 1 = 2$."
+    },
+    {
+      q: "Evaluate $\\displaystyle\\int_{1}^{e} \\dfrac{1}{x}\\,dx$.",
+      o: ["$0$", "$1$", "$e - 1$", "$\\ln e$"],
+      a: 1,
+      e: "$\\left[\\ln x\\right]_{1}^{e} = \\ln e - \\ln 1 = 1$."
+    },
+    {
+      q: "Evaluate $\\displaystyle\\int_{0}^{1} \\dfrac{dx}{1 + x^{2}}$.",
+      o: ["$\\dfrac{\\pi}{4}$", "$\\dfrac{\\pi}{2}$", "$1$", "$\\dfrac{1}{2}$"],
+      a: 0,
+      e: "$\\left[\\tan^{-1}x\\right]_{0}^{1} = \\dfrac{\\pi}{4} - 0 = \\dfrac{\\pi}{4}$."
+    },
+    {
+      q: "Evaluate $\\displaystyle\\int_{0}^{1} x^{2}(1 + x^{3})^{5}\\,dx$.",
+      o: ["$\\dfrac{7}{2}$", "$\\dfrac{63}{2}$", "$\\dfrac{1}{18}$", "$\\dfrac{7}{6}$"],
+      a: 0,
+      e: "With $u = 1 + x^{3}$ the limits become 1 and 2: $\\dfrac{1}{3}\\left[\\dfrac{u^{6}}{6}\\right]_{1}^{2} = \\dfrac{63}{18} = \\dfrac{7}{2}$."
+    },
+    {
+      q: "Evaluate $\\displaystyle\\int_{0}^{1} xe^{x}\\,dx$.",
+      o: ["$1$", "$e - 1$", "$e$", "$\\dfrac{1}{2}$"],
+      a: 0,
+      e: "By parts the antiderivative is $(x - 1)e^{x}$, so the value is $(0)e - (-1)(1) = 1$."
+    },
+    {
+      q: "Evaluate $\\displaystyle\\int_{0}^{\\pi} x\\sin x\\,dx$.",
+      o: ["$0$", "$1$", "$\\pi$", "$2\\pi$"],
+      a: 2,
+      e: "By parts the antiderivative is $-x\\cos x + \\sin x$, which at $\\pi$ is $\\pi$ and at $0$ is $0$."
+    },
+    {
+      q: "Evaluate $\\displaystyle\\int_{1}^{4} \\sqrt{x}\\,dx$.",
+      o: ["$\\dfrac{7}{3}$", "$\\dfrac{14}{3}$", "$\\dfrac{16}{3}$", "$2$"],
+      a: 1,
+      e: "$\\left[\\dfrac{2}{3}x^{\\frac{3}{2}}\\right]_{1}^{4} = \\dfrac{16}{3} - \\dfrac{2}{3} = \\dfrac{14}{3}$."
+    },
+    {
+      q: "Find the area between $y = x$ and $y = x^{2}$.",
+      o: ["$\\dfrac{1}{6}$", "$\\dfrac{1}{3}$", "$\\dfrac{1}{2}$", "$1$"],
+      a: 0,
+      e: "They meet at $x = 0$ and $x = 1$, with the line on top: $\\displaystyle\\int_{0}^{1}(x - x^{2})dx = \\dfrac{1}{2} - \\dfrac{1}{3} = \\dfrac{1}{6}$."
+    },
+    {
+      q: "Find the area between $y = 4 - x^{2}$ and the $x$-axis.",
+      o: ["$\\dfrac{16}{3}$", "$\\dfrac{32}{3}$", "$8$", "$\\dfrac{8}{3}$"],
+      a: 1,
+      e: "The curve crosses at $x = \\pm 2$: $\\displaystyle\\int_{-2}^{2}(4 - x^{2})dx = \\dfrac{32}{3}$."
+    },
+    {
+      q: "Evaluate $\\displaystyle\\int_{0}^{2} (x^{2} - 2x)\\,dx$.",
+      o: ["$\\dfrac{4}{3}$", "$-\\dfrac{4}{3}$", "$0$", "$\\dfrac{8}{3}$"],
+      a: 1,
+      e: "$\\left[\\dfrac{x^{3}}{3} - x^{2}\\right]_{0}^{2} = \\dfrac{8}{3} - 4 = -\\dfrac{4}{3}$. The area between the curve and the axis is the size of this, $\\dfrac{4}{3}$."
+    },
+    {
+      q: "Evaluate $\\displaystyle\\int_{0}^{1} \\dfrac{dx}{\\sqrt{4 - x^{2}}}$.",
+      o: ["$\\dfrac{\\pi}{6}$", "$\\dfrac{\\pi}{4}$", "$\\dfrac{\\pi}{3}$", "$\\dfrac{1}{2}$"],
+      a: 0,
+      e: "$\\left[\\sin^{-1}\\dfrac{x}{2}\\right]_{0}^{1} = \\sin^{-1}\\dfrac{1}{2} = \\dfrac{\\pi}{6}$."
+    }
   ]
 };
