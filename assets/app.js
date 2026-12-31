@@ -366,7 +366,7 @@
     { nav: "mistakes", href: "#/mistakes", name: "Mistakes bank", desc: "Common exam mistakes" },
     { nav: "wrong", href: "#/wrong", name: "My wrong answers", desc: "Review what you missed" },
     { nav: "finalqs", href: "#/finalqs", name: "Exam papers", desc: "Model B1 solved, more papers to come" },
-    { nav: "exam", href: "#/exam", name: "MCQ Questions", desc: EXAM.length + " questions · 80 minutes", exam: true },
+    { nav: "exam", href: "#/exam", name: "MCQ Questions", desc: EXAM.length + " questions · no time limit", exam: true },
     { nav: "writing", href: "#/writing", name: "Writing Questions", desc: writingTotal() + " written questions · full solutions", writing: true }
   ];
   function navGrid(active) {
@@ -401,7 +401,7 @@
       '<span class="eyebrow">General Mathematics · four sections</span>' +
       "<h1>Interactive final review</h1>" +
       '<p class="hero-ar" dir="rtl" lang="ar">كل ما يخص الرياضة العامة مع شرح مبسط وأسئلة تدريبية على كل جزء مع إجاباتها الدقيقة وتقييم لمستواك</p>' +
-      '<p class="lede">The course split the way the syllabus splits it: Differentiation, Integration, Algebra and Geometry. Every topic has an explanation, worked examples, and questions that mark themselves and explain the answer. At the end there are two papers: the MCQ Questions, forty multiple-choice questions on a timer that score you and break the result down by section, and the Writing Questions, forty written questions with a full solution behind every one.</p>' +
+      '<p class="lede">The course split the way the syllabus splits it: Differentiation, Integration, Algebra and Geometry. Every topic has an explanation, worked examples, and questions that mark themselves and explain the answer. At the end there are two papers: the MCQ Questions, a hundred and twenty multiple-choice questions that score you and break the result down by section, and the Writing Questions, forty written questions with a full solution behind every one.</p>' +
       '<div class="hero-cta">' +
       '<a class="btn btn-primary" href="#/s/diff">Start with Differentiation</a>' +
       '<a class="btn btn-ghost" href="#/exam">Try the MCQ questions</a>' +
@@ -498,7 +498,7 @@
     tools.appendChild(t2);
     var t3 = el("a", "card gold");
     t3.href = "#/exam";
-    t3.innerHTML = '<span class="kicker">Assessment · multiple choice</span><h3>MCQ Questions</h3><p>' + EXAM.length + ' multiple choice questions on the whole course, on a timer, marked for you with a score and an analysis of every section.</p><span class="card-foot"><span>' + EXAM.length + ' questions · 80 minutes</span><span class="go">Start →</span></span>';
+    t3.innerHTML = '<span class="kicker">Assessment · multiple choice</span><h3>MCQ Questions</h3><p>' + EXAM.length + ' multiple choice questions on the whole course, marked for you with a score and an analysis of every section. No timer.</p><span class="card-foot"><span>' + EXAM.length + ' questions</span><span class="go">Start →</span></span>';
     tools.appendChild(t3);
     var t3b = el("a", "card gold");
     t3b.href = "#/writing";
@@ -717,7 +717,16 @@
   }
 
   /* ---------- exam ---------- */
-  var EXAM_KEY = "gm-exam-answers";
+  /* The paper was rebuilt (120 questions instead of 40), so the saved answers
+     of the old paper are cleared once and the new paper keeps its own keys. */
+  var EXAM_KEY = "gm-exam-answers-v2";
+  (function dropOldExamStorage() {
+    try {
+      ["gm-exam-answers", "gm-exam-submitted", "gm-exam-deadline", "gm-exam-took", "gm-exam-timedout"].forEach(function (k) {
+        window.localStorage.removeItem(k);
+      });
+    } catch (e) {}
+  })();
   function loadAnswers() {
     try {
       var raw = window.localStorage.getItem(EXAM_KEY);
@@ -727,7 +736,7 @@
   function saveAnswers(a) {
     try { window.localStorage.setItem(EXAM_KEY, JSON.stringify(a)); } catch (e) {}
   }
-  var EXAM_SUBMITTED_KEY = "gm-exam-submitted";
+  var EXAM_SUBMITTED_KEY = "gm-exam-submitted-v2";
   function loadSubmitted() {
     try { return window.localStorage.getItem(EXAM_SUBMITTED_KEY) === "1"; } catch (e) { return false; }
   }
@@ -737,75 +746,23 @@
       else window.localStorage.removeItem(EXAM_SUBMITTED_KEY);
     } catch (e) {}
   }
-  var EXAM_DURATION = 80 * 60;                /* seconds */
-  var EXAM_DEADLINE_KEY = "gm-exam-deadline";
-  var EXAM_TOOK_KEY = "gm-exam-took";
-  var EXAM_TIMEDOUT_KEY = "gm-exam-timedout";
-  var examTickId = null;
-  function stopExamTimer() {
-    if (examTickId) { window.clearInterval(examTickId); examTickId = null; }
-  }
-  function loadDeadline() {
-    try { var v = parseInt(window.localStorage.getItem(EXAM_DEADLINE_KEY), 10); return v > 0 ? v : 0; }
-    catch (e) { return 0; }
-  }
-  function saveDeadline(ms) {
-    try {
-      if (ms) window.localStorage.setItem(EXAM_DEADLINE_KEY, String(ms));
-      else window.localStorage.removeItem(EXAM_DEADLINE_KEY);
-    } catch (e) {}
-  }
-  function loadTook() {
-    try { var v = parseInt(window.localStorage.getItem(EXAM_TOOK_KEY), 10); return isFinite(v) && v >= 0 ? v : null; }
-    catch (e) { return null; }
-  }
-  function saveTook(sec) {
-    try {
-      if (sec != null) window.localStorage.setItem(EXAM_TOOK_KEY, String(sec));
-      else window.localStorage.removeItem(EXAM_TOOK_KEY);
-    } catch (e) {}
-  }
-  function loadTimedOut() {
-    try { return window.localStorage.getItem(EXAM_TIMEDOUT_KEY) === "1"; } catch (e) { return false; }
-  }
-  function saveTimedOut(v) {
-    try {
-      if (v) window.localStorage.setItem(EXAM_TIMEDOUT_KEY, "1");
-      else window.localStorage.removeItem(EXAM_TIMEDOUT_KEY);
-    } catch (e) {}
-  }
-  function fmtClock(sec) {
-    if (!(sec > 0)) sec = 0;
-    var m = Math.floor(sec / 60), s = Math.floor(sec % 60);
-    return (m < 10 ? "0" + m : String(m)) + ":" + (s < 10 ? "0" + s : String(s));
-  }
-  var examState = { answers: loadAnswers(), submitted: loadSubmitted(), took: loadTook(), timedOut: loadTimedOut() };
-  function finishExam(timedOut) {
-    stopExamTimer();
-    var deadline = loadDeadline();
-    var took = timedOut ? EXAM_DURATION
-      : (deadline ? Math.max(0, Math.min(EXAM_DURATION, EXAM_DURATION - Math.round((deadline - Date.now()) / 1000))) : EXAM_DURATION);
+  var examState = { answers: loadAnswers(), submitted: loadSubmitted() };
+  function finishExam() {
     examState.submitted = true;
-    examState.took = took;
-    examState.timedOut = !!timedOut;
     saveSubmitted(true);
-    saveTook(took);
-    saveTimedOut(!!timedOut);
     showResult();
   }
 
+
   function pageExam() {
     if (examState.submitted) { showResult(); return; }
-    var deadline = loadDeadline();
-    if (!deadline) { deadline = Date.now() + EXAM_DURATION * 1000; saveDeadline(deadline); }
-    if (deadline - Date.now() <= 0) { finishExam(true); return; }
     var shell = el("section", "exam-shell");
 
     var head = el("div");
     head.innerHTML = '<h1 style="font-size:clamp(22px,3.4vw,30px);margin-bottom:6px">MCQ Questions</h1>' +
-      '<div class="exam-sub">Multiple choice · ' + EXAM.length + ' questions · 80 minutes · one mark each</div>' +
-      '<p style="color:#3d534f;margin:0 0 14px">' + EXAM.length + ' multiple choice questions on the whole course. Answer what you know and leave the rest, then press "Check my answers" to see your score and the breakdown by section.</p>' +
-      '<p style="color:#3d534f;margin:0 0 14px">You have <b>80 minutes</b>. The clock starts the moment you open the exam and it keeps running if you leave the page and come back, so the time you see is the time you really have left. When it reaches zero the exam is handed in on its own.</p>';
+      '<div class="exam-sub">Multiple choice · ' + EXAM.length + ' questions · one mark each</div>' +
+      '<p style="color:#3d534f;margin:0 0 14px">' + EXAM.length + ' multiple choice questions on the whole course, spread over the four sections. Answer what you know and leave the rest, then press "Check my answers" to see your score and the breakdown by section.</p>' +
+      '<p style="color:#3d534f;margin:0 0 14px">There is <b>no time limit</b>. Nothing is handed in until you press "Check my answers" yourself, and your answers are saved on this device, so you can stop and come back to it later.</p>';
     shell.appendChild(head);
 
     var bar = el("div", "exam-bar fq-bar");
@@ -817,25 +774,8 @@
     navToggle.type = "button";
     navToggle.style.padding = "8px 14px";
     navToggle.style.fontSize = "14px";
-    var timerEl = el("div", "exam-timer");
-    timerEl.setAttribute("role", "timer");
-    timerEl.innerHTML = '<svg class="t-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.8 1.8M9 2.8h6"/></svg>' +
-      '<span class="t-lab">Time left</span><span class="t-val">--:--</span>';
-    var tVal = timerEl.querySelector(".t-val");
-    bar.appendChild(timerEl); bar.appendChild(meta); bar.appendChild(prog); bar.appendChild(navToggle);
+    bar.appendChild(meta); bar.appendChild(prog); bar.appendChild(navToggle);
     shell.appendChild(bar);
-
-    function paintTimer() {
-      var left = Math.max(0, Math.round((deadline - Date.now()) / 1000));
-      tVal.textContent = fmtClock(left);
-      timerEl.setAttribute("aria-label", "Time left " + fmtClock(left));
-      timerEl.classList.toggle("warn", left > 300 && left <= 600);
-      timerEl.classList.toggle("danger", left <= 300);
-      if (left <= 0) { finishExam(true); return; }
-    }
-    paintTimer();
-    stopExamTimer();
-    examTickId = window.setInterval(paintTimer, 1000);
 
     var nav = el("div", "navigator");
     EXAM.forEach(function (q, i) {
@@ -912,15 +852,11 @@
         if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
         return;
       }
-      finishExam(false);
+      finishExam();
     });
   }
 
   function showResult() {
-    stopExamTimer();
-    var tookSec = examState.took != null ? examState.took : loadTook();
-    var timedOut = examState.timedOut != null ? examState.timedOut : loadTimedOut();
-    if (tookSec == null) tookSec = EXAM_DURATION;
     var total = EXAM.length, score = 0;
     var perCh = {};
     EXAM.forEach(function (q, i) {
@@ -945,17 +881,8 @@
       "</svg>" +
       '<div class="val">' + pct + '%<small>' + score + " of " + total + "</small></div></div>" +
       "<h3>" + (pct >= 80 ? "Excellent, you are ready for the final" : pct >= 60 ? "Good, a few points need review" : "Go back over the chapters") + "</h3>" +
-      "<p>You answered " + score + " question" + (score === 1 ? "" : "s") + " correctly out of " + total + ".</p>" +
-      '<p class="res-time">Time taken: <b>' + fmtClock(tookSec) + "</b> of " + fmtClock(EXAM_DURATION) + "</p>";
+      "<p>You answered " + score + " question" + (score === 1 ? "" : "s") + " correctly out of " + total + ".</p>";
     shell.appendChild(res);
-
-    if (timedOut) {
-      var answered = Object.keys(examState.answers).length;
-      var tu = el("div", "timeup");
-      tu.innerHTML = "<div><b>Time's up.</b> The 80 minutes ran out, so the exam was handed in automatically. " +
-        answered + " of " + total + " questions were answered before the clock stopped.</div>";
-      shell.appendChild(tu);
-    }
 
     var bd = el("div", "breakdown");
     SECTION_LIST.forEach(function (sec) {
@@ -989,12 +916,9 @@
     var b1 = el("button", "btn btn-solid", "Retake the exam");
     b1.type = "button";
     b1.addEventListener("click", function () {
-      examState = { answers: {}, submitted: false, took: null, timedOut: false };
+      examState = { answers: {}, submitted: false };
       saveAnswers({});
       saveSubmitted(false);
-      saveDeadline(0);
-      saveTook(null);
-      saveTimedOut(false);
       location.hash = "#/exam";
       route();
     });
@@ -1312,7 +1236,6 @@
     var h = location.hash.replace(/^#/, "") || "/";
     main.innerHTML = "";
     var parts = h.split("/").filter(Boolean);
-    stopExamTimer();
     var active = "home";
     if (parts.length === 0) { pageHome(); active = "home"; }
     else if (parts[0] === "s" && parts[1]) {
