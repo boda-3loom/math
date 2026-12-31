@@ -112,7 +112,7 @@ window.CONTENT.chapters.push({
       head: ["Power", "$i$", "$i^2$", "$i^3$", "$i^4$", "$i^5$"],
       rows: [["Value", "$i$", "$-1$", "$-i$", "$1$", "$i$"]]
     },
-    { t: "h", x: "4) Vieta's relation for a quadratic" },
+    { t: "h", x: "4) Vieta's relations (Euler-Vieta) for a quadratic" },
     {
       t: "p",
       x: "If $\\alpha$ and $\\beta$ are the roots of $Ax^2 + Bx + C = 0$, divide the whole equation by $A$ so that the coefficient of $x^2$ is 1, then compare with the factored form:"
@@ -127,7 +127,7 @@ window.CONTENT.chapters.push({
     },
     {
       t: "p",
-      x: "Read backwards, the same two lines build an equation from its roots: the equation whose roots are $\\alpha$ and $\\beta$ is $x^2 - (\\alpha + \\beta)x + \\alpha\\beta = 0$. Notice the minus sign on the sum and the plus sign on the product."
+      x: "Read backwards, the same two lines build an equation from its roots: the equation whose roots are $\\alpha$ and $\\beta$ is $x^2 - (\\alpha + \\beta)x + \\alpha\\beta = 0$. Notice the minus sign on the sum and the plus sign on the product. These two equations are called Vieta's relations, or the Euler-Vieta relations; the name matters only because the course outline uses it, and the relations themselves are the same two lines."
     },
     {
       t: "ex",
@@ -146,7 +146,7 @@ window.CONTENT.chapters.push({
         "علاقة فيتا: مجموع الجذرين يساوي سالب معامل x على معامل x تربيع، وحاصل ضربهما يساوي الحد الثابت على معامل x تربيع."
       ]
     },
-    { t: "h", x: "5) Vieta's relation for a cubic and a quartic" },
+    { t: "h", x: "5) Vieta's relations (Euler-Vieta) for a cubic and a quartic" },
     {
       t: "p",
       x: "For a cubic $a_3x^3 + a_2x^2 + a_1x + a_0 = 0$ with roots $\\alpha$, $\\beta$, $\\gamma$, there are three relations:"

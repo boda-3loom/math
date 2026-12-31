@@ -36,6 +36,7 @@
         { n: "Exponential", v: "$(e^{x})' = e^{x} \\qquad (a^{x})' = a^{x}\\ln a$" },
         { n: "Logarithmic", v: "$(\\ln x)' = \\dfrac{1}{x} \\qquad (\\log_{a}x)' = \\dfrac{1}{x\\ln a}$" },
         { n: "Inverse trigonometric", v: "$(\\sin^{-1}x)' = \\dfrac{1}{\\sqrt{1 - x^{2}}} \\quad (\\cos^{-1}x)' = \\dfrac{-1}{\\sqrt{1 - x^{2}}} \\quad (\\tan^{-1}x)' = \\dfrac{1}{1 + x^{2}}$" },
+        { n: "The other three inverse", v: "$(\\cot^{-1}x)' = \\dfrac{-1}{1 + x^{2}} \\quad (\\sec^{-1}x)' = \\dfrac{1}{|x|\\sqrt{x^{2} - 1}} \\quad (\\csc^{-1}x)' = \\dfrac{-1}{|x|\\sqrt{x^{2} - 1}}$" },
         { n: "With an inside function", v: "$(\\sin u)' = u'\\cos u \\quad (e^{u})' = u'e^{u} \\quad (\\ln u)' = \\dfrac{u'}{u}$" }
       ]
     },
@@ -57,7 +58,9 @@
         { n: "Changing the variable", v: "$\\displaystyle\\int f(g(x))\\,g'(x)\\,dx = \\int f(u)\\,du$", note: "Choose $u$ as the inside function, and change $dx$ to $du$ before you integrate. Never mix $x$ and $u$ in one integral." },
         { n: "By parts", v: "$\\displaystyle\\int u\\,dv = uv - \\int v\\,du$", note: "Choose $u$ to be the part that gets simpler when differentiated: the logarithm before the algebraic, the algebraic before the exponential." },
         { n: "Trigonometric substitution", v: "$\\sqrt{a^{2} - x^{2}} \\to x = a\\sin\\theta \\quad \\sqrt{a^{2} + x^{2}} \\to x = a\\tan\\theta \\quad \\sqrt{x^{2} - a^{2}} \\to x = a\\sec\\theta$" },
+        { n: "Changing the variable first", v: "$ax^{2} + bx + c = a\\left(x + \\dfrac{b}{2a}\\right)^{2} + k$, then put $u = x + \\dfrac{b}{2a}$", note: "Needed whenever the quadratic inside a root has a linear term, and in a definite integral the limits change with the variable." },
         { n: "Lowering a power", v: "$\\sin^{2}x = \\dfrac{1 - \\cos 2x}{2} \\qquad \\cos^{2}x = \\dfrac{1 + \\cos 2x}{2}$", note: "This is the standard first move on $\\int \\sin^{2}x\\,dx$ and $\\int \\cos^{2}x\\,dx$." },
+        { n: "Powers of $\\sin$ and $\\cos$", v: "$\\sin^{m}x\\cos^{n}x$: odd power $\\to$ keep one factor and substitute; both even $\\to$ lower with the double angle", note: "Odd power of $\\sin$: $u = \\cos x$. Odd power of $\\cos$: $u = \\sin x$. Both even: nothing is left for the differential, so lower the powers." },
         { n: "Partial fractions", v: "$\\dfrac{px + q}{(x - a)(x - b)} = \\dfrac{A}{x - a} + \\dfrac{B}{x - b}$", note: "For a repeated factor use $\\dfrac{A}{x - a} + \\dfrac{B}{(x - a)^{2}}$, and for an irreducible quadratic keep a linear numerator over it." },
         { n: "The definite integral", v: "$\\displaystyle\\int_{a}^{b} f(x)\\,dx = F(b) - F(a)$", note: "Any antiderivative $F$ works, because the constant cancels in the subtraction." },
         { n: "Area under a curve", v: "$A = \\displaystyle\\int_{a}^{b} f(x)\\,dx$", note: "When the curve dips below the axis the integral goes negative, so take the absolute value or split the interval." },

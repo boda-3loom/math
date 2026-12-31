@@ -3,7 +3,7 @@ window.CONTENT.chapters.push({
   num: "Chapter 5",
   title: "Methods of integration",
   en: "Methods of integration",
-  summary: "Integration is not one rule but a set of methods, and the exam question is always which one to reach for. This chapter gives the standard integrals to memorise, then substitution, by parts, partial fractions and long division, trigonometric integrals of $\\tan$, $\\sec$, $\\cot$ and $\\csc$, trigonometric substitution, and completing the square, with the order to try them in.",
+  summary: "Integration is not one rule but a set of methods, and the exam question is always which one to reach for. This chapter gives the standard integrals to memorise, then substitution, by parts, partial fractions and long division, trigonometric integrals of $\tan$, $\sec$, $\cot$ and $\csc$, powers of $\sin$ and $\cos$, trigonometric substitution and the same substitution after a change of variable, and completing the square, with the order to try them in.",
   blocks: [
     { t: "h", x: "1) The table to memorise" },
     {
@@ -312,10 +312,126 @@ window.CONTENT.chapters.push({
         "$= \\ln\\left|x + 1 + \\sqrt{x^{2} + 2x + 5}\\right| + c$, using the standard form $\\displaystyle\\int \\dfrac{du}{\\sqrt{u^{2} + a^{2}}} = \\ln\\left|u + \\sqrt{u^{2} + a^{2}}\\right| + c$."
       ]
     },
-    { t: "h", x: "8) Which method first" },
+    { t: "h", x: "8) Powers of $\\sin$ and $\\cos$ together" },
     {
       t: "p",
-      x: "The order that saves the most time: look for a substitution whose derivative is already present; if the integrand is a power of $\\tan$ and $\\sec$ (or $\\cot$ and $\\csc$), use the pattern in section 6; if the integrand is a product of two different kinds of function, use by parts; if it is a rational function, use partial fractions after dividing if needed; if a square root of a quadratic appears, try completing the square or a trigonometric substitution. Expanding or simplifying first is always allowed, and often turns a hard-looking integral into a table entry."
+      x: "Chapter 12 does $\\displaystyle\\int \\sin^n x\\,dx$ and $\\displaystyle\\int \\cos^n x\\,dx$ on their own: keep one factor when the power is odd, lower the power when it is even. The mixed integral $\\displaystyle\\int \\sin^m x\\cos^n x\\,dx$ is settled by the same two ideas, and which one applies is decided by whichever power is odd."
+    },
+    {
+      t: "table",
+      head: ["Integrand", "Keep for $du$", "Turn the rest into", "Substitute"],
+      rows: [
+        ["$\\sin^m x\\cos^n x$, $m$ odd", "$\\sin x\\,dx$", "$\\cos$, using $\\sin^2 x = 1 - \\cos^2 x$", "$u = \\cos x$"],
+        ["$\\sin^m x\\cos^n x$, $n$ odd", "$\\cos x\\,dx$", "$\\sin$, using $\\cos^2 x = 1 - \\sin^2 x$", "$u = \\sin x$"],
+        ["both powers even", "nothing is left over", "lower both with $\\sin^2 x = \\dfrac{1}{2}(1 - \\cos 2x)$ and $\\cos^2 x = \\dfrac{1}{2}(1 + \\cos 2x)$", "no substitution: integrate the cosines that come out"]
+      ]
+    },
+    {
+      t: "ex",
+      title: "Example 5.18 (the power of $\\sin$ is odd)",
+      lines: [
+        "$\\displaystyle\\int \\sin^3 x\\cos^2 x\\,dx$.",
+        "The power of $\\sin$ is odd, so keep one $\\sin x\\,dx$ and turn the remaining $\\sin^2 x$ into $1 - \\cos^2 x$: $\\displaystyle\\int \\left(1 - \\cos^2 x\\right)\\cos^2 x\\,\\sin x\\,dx$.",
+        "With $u = \\cos x$ and $du = -\\sin x\\,dx$ the integral becomes $-\\displaystyle\\int\\left(u^2 - u^4\\right)du = -\\dfrac{u^3}{3} + \\dfrac{u^5}{5} + C$.",
+        "So the answer is $-\\dfrac{\\cos^3 x}{3} + \\dfrac{\\cos^5 x}{5} + C$.",
+        "Check by differentiating: $\\cos^2 x\\sin x + \\cos^4 x(-\\sin x) = \\sin x\\cos^2 x\\left(1 - \\cos^2 x\\right) = \\sin^3 x\\cos^2 x$, which is the integrand."
+      ]
+    },
+    {
+      t: "ex",
+      title: "Example 5.19 (both powers even, and one line does it)",
+      lines: [
+        "$\\displaystyle\\int \\sin^2 x\\cos^2 x\\,dx$.",
+        "Both powers are even, so nothing can be kept for the differential. Write $\\sin^2 x\\cos^2 x = \\left(\\sin x\\cos x\\right)^2$ and use $\\sin 2x = 2\\sin x\\cos x$, so $\\sin x\\cos x = \\dfrac{1}{2}\\sin 2x$ and the integrand is $\\dfrac{1}{4}\\sin^2 2x$.",
+        "Then $\\sin^2 2x = \\dfrac{1}{2}\\left(1 - \\cos 4x\\right)$, so the integral is $\\dfrac{1}{8}\\displaystyle\\int\\left(1 - \\cos 4x\\right)dx = \\dfrac{x}{8} - \\dfrac{\\sin 4x}{32} + C$.",
+        "Check by differentiating: $\\dfrac{1}{8} - \\dfrac{4\\cos 4x}{32} = \\dfrac{1 - \\cos 4x}{8} = \\dfrac{1}{4}\\sin^2 2x$, which is the integrand."
+      ]
+    },
+    {
+      t: "ex",
+      title: "Example 5.20 (one even power, lowered twice)",
+      lines: [
+        "$\\displaystyle\\int \\sin^4 x\\,dx$.",
+        "Lower the power once: $\\sin^4 x = \\left(\\dfrac{1 - \\cos 2x}{2}\\right)^2 = \\dfrac{1}{4}\\left(1 - 2\\cos 2x + \\cos^2 2x\\right)$.",
+        "The first two terms integrate at once; the third is lowered again with $\\cos^2 2x = \\dfrac{1}{2}\\left(1 + \\cos 4x\\right)$.",
+        "$= \\dfrac{1}{4}\\left[x - \\sin 2x + \\dfrac{x}{2} + \\dfrac{\\sin 4x}{8}\\right] + C = \\dfrac{3x}{8} - \\dfrac{\\sin 2x}{4} + \\dfrac{\\sin 4x}{32} + C$.",
+        "Check by differentiating: $\\dfrac{3}{8} - \\dfrac{2\\cos 2x}{4} + \\dfrac{4\\cos 4x}{32} = \\dfrac{3 - 4\\cos 2x + \\cos 4x}{8}$, which is $\\sin^4 x$ once the double angles are written back in terms of $\\cos 2x$."
+      ]
+    },
+    {
+      t: "note",
+      x: "Even powers give long answers, and that is expected, not a mistake. The two questions worth asking first are always the same: which power is odd, and if neither is, what the double-angle formula gives. A power of $\\tan$ or $\\sec$ sitting next to a power of $\\sin$ or $\\cos$ is a different problem, and it belongs to section 6."
+    },
+    {
+      t: "ar",
+      x: [
+        "لو كان الأس فرديًا في إحدى الدالتين نحفظ عاملًا واحدًا للتفاضل ونحوّل الباقي إلى الدالة الأخرى: فإن كان أس الجيب فرديًا نضع المتغير الجديد مساويًا لجيب تمام الزاوية، وإن كان أس جيب التمام فرديًا نضعه مساويًا لجيب الزاوية.",
+        "ولو كان الأسّان زوجيين فلا يتبقى عامل للتفاضل، فننزّل الأس بقانون الزاوية المزدوجة: نستبدل مربع الجيب بنصف واحد ناقص جيب تمام الزاوية المزدوجة، ومربع جيب التمام بنصف واحد زائد جيب تمام الزاوية المزدوجة، وقد نحتاج إلى تنزيل الأس مرتين في القوى الكبيرة."
+]
+    },
+    { t: "h", x: "9) Trigonometric substitution by changing variables" },
+    {
+      t: "p",
+      x: "The three substitutions in section 5 are written for $\\sqrt{a^2 - x^2}$, $\\sqrt{a^2 + x^2}$ and $\\sqrt{x^2 - a^2}$, where the variable stands alone inside the root. Two things still have to be dealt with before that table applies, and both of them are done by changing the variable first."
+    },
+    {
+      t: "p",
+      x: "The first is a quadratic with a linear term. For $\\sqrt{ax^2 + bx + c}$, complete the square (section 7) and then put $u = x + \\dfrac{b}{2}$, or $u = ax + \\dfrac{b}{2}$ when the coefficient of $x^2$ is not 1. The root becomes $\\sqrt{u^2 \\pm k^2}$ and section 5 applies to $u$. The same first step works when there is no root at all: $\\displaystyle\\int \\dfrac{dx}{x^2 + bx + c}$ becomes $\\displaystyle\\int \\dfrac{du}{u^2 \\pm k^2}$, which is a standard form."
+    },
+    {
+      t: "p",
+      x: "The second is the limits of a definite integral. When the variable changes, the limits change with it: compute the new limits from the substitution itself, and the whole calculation stays in the new variable, so the answer never has to be turned back."
+    },
+    {
+      t: "ex",
+      title: "Example 5.21 (a linear term inside the root)",
+      lines: [
+        "$\\displaystyle\\int \\dfrac{dx}{\\sqrt{x^2 + 2x + 5}}$.",
+        "Complete the square: $x^2 + 2x + 5 = (x + 1)^2 + 4$. Put $u = x + 1$, $du = dx$, so the integral is $\\displaystyle\\int \\dfrac{du}{\\sqrt{u^2 + 4}}$.",
+        "Now section 5 with $a = 2$: put $u = 2\\tan\\theta$, so $du = 2\\sec^2\\theta\\,d\\theta$ and $\\sqrt{u^2 + 4} = 2\\sec\\theta$.",
+        "The integral becomes $\\displaystyle\\int \\dfrac{2\\sec^2\\theta}{2\\sec\\theta}\\,d\\theta = \\int \\sec\\theta\\,d\\theta = \\ln\\left|\\sec\\theta + \\tan\\theta\\right| + C$.",
+        "Back in $u$: $\\tan\\theta = \\dfrac{u}{2}$ and $\\sec\\theta = \\dfrac{\\sqrt{u^2 + 4}}{2}$, so the answer is $\\ln\\left|\\dfrac{u + \\sqrt{u^2 + 4}}{2}\\right| + C = \\ln\\left|u + \\sqrt{u^2 + 4}\\right| + C$, since $\\ln 2$ is a constant and is absorbed into $C$.",
+        "With $u = x + 1$: $\\ln\\left|x + 1 + \\sqrt{x^2 + 2x + 5}\\right| + C$, the same answer as Example 5.17, which reached it through the standard form instead."
+      ]
+    },
+    {
+      t: "ex",
+      title: "Example 5.22 (a linear term and a linear numerator)",
+      lines: [
+        "$\\displaystyle\\int \\dfrac{x\\,dx}{\\sqrt{x^2 + 4x + 13}}$.",
+        "Complete the square: $x^2 + 4x + 13 = (x + 2)^2 + 9$. Put $u = x + 2$, $du = dx$, so $x = u - 2$ and the integral is $\\displaystyle\\int \\dfrac{(u - 2)\\,du}{\\sqrt{u^2 + 9}}$.",
+        "Split it: $\\displaystyle\\int \\dfrac{u\\,du}{\\sqrt{u^2 + 9}} - 2\\int \\dfrac{du}{\\sqrt{u^2 + 9}}$.",
+        "The first is a substitution of its own, because the numerator is half the derivative of the inside: $\\displaystyle\\int \\dfrac{u\\,du}{\\sqrt{u^2 + 9}} = \\sqrt{u^2 + 9}$. The second is the standard form $\\ln\\left|u + \\sqrt{u^2 + 9}\\right|$.",
+        "So the answer is $\\sqrt{u^2 + 9} - 2\\ln\\left|u + \\sqrt{u^2 + 9}\\right| + C = \\sqrt{x^2 + 4x + 13} - 2\\ln\\left|x + 2 + \\sqrt{x^2 + 4x + 13}\\right| + C$.",
+        "Check by differentiating: $\\dfrac{x + 2}{\\sqrt{x^2 + 4x + 13}} - \\dfrac{2}{\\sqrt{x^2 + 4x + 13}} = \\dfrac{x}{\\sqrt{x^2 + 4x + 13}}$, which is the integrand."
+      ]
+    },
+    {
+      t: "ex",
+      title: "Example 5.23 (a definite integral, with the limits changed)",
+      lines: [
+        "$\\displaystyle\\int_0^1 \\sqrt{1 - x^2}\\,dx$.",
+        "Put $x = \\sin\\theta$, so $dx = \\cos\\theta\\,d\\theta$ and $\\sqrt{1 - x^2} = \\cos\\theta$. The limits change with the variable: $x = 0$ gives $\\theta = 0$, and $x = 1$ gives $\\theta = \\dfrac{\\pi}{2}$.",
+        "The integral becomes $\\displaystyle\\int_0^{\\pi/2} \\cos^2\\theta\\,d\\theta = \\int_0^{\\pi/2} \\dfrac{1}{2}\\left(1 + \\cos 2\\theta\\right)d\\theta = \\dfrac{1}{2}\\left[\\theta + \\dfrac{1}{2}\\sin 2\\theta\\right]_0^{\\pi/2} = \\dfrac{\\pi}{4}$.",
+        "Without changing the limits the answer has to be turned back to $x$ first: $\\dfrac{1}{2}\\left[\\sin^{-1}x + x\\sqrt{1 - x^2}\\right]_0^1 = \\dfrac{\\pi}{4}$. Both routes agree, and the first one is shorter.",
+        "The number is the area of a quarter of the unit circle, which is what the graph of $y = \\sqrt{1 - x^2}$ is."
+      ]
+    },
+    {
+      t: "note",
+      x: "With $u = a\\tan\\theta$ the new limits are read from $\\theta = \\tan^{-1}\\dfrac{u}{a}$, so the limits must lie in the interval where $\\tan$ is one-to-one, between $-\\dfrac{\\pi}{2}$ and $\\dfrac{\\pi}{2}$. The same care is needed when $u = a\\sin\\theta$: the limits must lie between $-a$ and $a$, otherwise the root is not real."
+    },
+    {
+      t: "ar",
+      x: [
+        "التعويض المثلثي في جدول القسم 5 مكتوب للحالة التي يكون فيها المتغير وحده داخل الجذر، فإذا كان تحت الجذر حد خطي نُكمل المربع أولًا ثم نغيّر المتغير، فيصبح الجذر على صورة مربع زائد مربع أو مربع ناقص مربع، ويُطبَّق عليه الجدول.",
+        "وفي التكامل المحدود تتغير النهايات مع المتغير: نحسب النهايتين الجديدتين من التعويض نفسه، فلا نعود إلى المتغير الأول في النهاية. ومثال ذلك تكامل الجذر التربيعي لواحد ناقص مربع المتغير من صفر إلى واحد: نضع المتغير مساويًا لجيب الزاوية، فتصبح النهايتان صفرًا وباي على اثنين، والجواب ربع باي."
+]
+    },
+    { t: "h", x: "10) Which method first" },
+    {
+      t: "p",
+      x: "The order that saves the most time: look for a substitution whose derivative is already present; if the integrand is a power of $\tan$ and $\sec$ (or $\cot$ and $\csc$), use the pattern in section 6; if it is a power of $\sin$ and $\cos$, odd powers go by substitution and even powers by the double-angle formula (section 8); if the integrand is a product of two different kinds of function, use by parts; if it is a rational function, use partial fractions after dividing if needed; if a square root of a quadratic appears, complete the square (section 7) and then choose between a standard form and a trigonometric substitution (sections 5 and 9). Expanding or simplifying first is always allowed, and often turns a hard-looking integral into a table entry."
     },
     {
       t: "note",

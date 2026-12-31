@@ -133,6 +133,24 @@ window.QUIZZES = {
       o: ["$\\dfrac{x}{\\sqrt{x^{2} + 1}}$", "$\\dfrac{1}{2\\sqrt{x^{2} + 1}}$", "$\\dfrac{2x}{\\sqrt{x^{2} + 1}}$", "$\\dfrac{1}{\\sqrt{x^{2} + 1}}$"],
       a: 0,
       e: "Write it as $(x^{2} + 1)^{1/2}$ and use the chain rule: $\\dfrac{1}{2}(x^{2} + 1)^{-1/2} \\cdot 2x = \\dfrac{x}{\\sqrt{x^{2} + 1}}$. Forgetting the $2x$ gives the second option, which is the usual slip."
+    },
+    {
+      q: "Differentiate $y = \\sin^{-1}(2x)$.",
+      o: ["$\\dfrac{2}{\\sqrt{1 - 4x^{2}}}$", "$\\dfrac{1}{\\sqrt{1 - 4x^{2}}}$", "$\\dfrac{2}{\\sqrt{1 - 2x^{2}}}$", "$\\dfrac{-2}{\\sqrt{1 - 4x^{2}}}$"],
+      a: 0,
+      e: "The chain rule inside an inverse sine: the numerator is the derivative of the inside, so $u = 2x$ gives $\\dfrac{2}{\\sqrt{1 - (2x)^{2}}} = \\dfrac{2}{\\sqrt{1 - 4x^{2}}}$. Leaving the numerator as 1 is the usual slip."
+    },
+    {
+      q: "Differentiate $y = \\tan^{-1}(x^{2})$.",
+      o: ["$\\dfrac{2x}{1 + x^{2}}$", "$\\dfrac{2x}{1 + x^{4}}$", "$\\dfrac{1}{1 + x^{4}}$", "$\\dfrac{2x}{1 - x^{4}}$"],
+      a: 1,
+      e: "With $u = x^{2}$ the denominator is $1 + u^{2} = 1 + x^{4}$ and the numerator is $u' = 2x$, so the answer is $\\dfrac{2x}{1 + x^{4}}$. Writing $1 + x^{2}$ in the denominator forgets to square the inside."
+    },
+    {
+      q: "Differentiate $y = \\dfrac{\\sin x}{1 + \\cos x}$.",
+      o: ["$\\dfrac{\\cos x}{1 + \\cos x}$", "$\\dfrac{1}{1 - \\cos x}$", "$\\dfrac{1}{1 + \\cos x}$", "$\\dfrac{-1}{1 + \\cos x}$"],
+      a: 2,
+      e: "Quotient rule: the top is $\\cos x(1 + \\cos x) + \\sin^{2}x = \\cos x + \\cos^{2}x + \\sin^{2}x = 1 + \\cos x$, and the denominator is $(1 + \\cos x)^{2}$, so the answer is $\\dfrac{1}{1 + \\cos x}$."
     }
   ],
   ch3: [
@@ -374,6 +392,24 @@ window.QUIZZES = {
       o: ["$\\sin x - \\dfrac{\\sin^{3}x}{3} + c$", "$\\sin x + \\dfrac{\\sin^{3}x}{3} + c$", "$\\dfrac{\\cos^{4}x}{4} + c$", "$-\\dfrac{\\cos^{3}x}{3} + c$"],
       a: 0,
       e: "Write $\\cos^{3}x = \\cos x(1 - \\sin^{2}x)$ and substitute $u = \\sin x$: $\\displaystyle\\int (1 - u^{2})du = u - \\dfrac{u^{3}}{3} + c$."
+    },
+    {
+      q: "$\\displaystyle\\int \\sin^{3}x\\cos^{2}x\\,dx$ equals:",
+      o: ["$\\dfrac{\\sin^{4}x}{4} - \\dfrac{\\sin^{6}x}{6} + C$", "$-\\dfrac{\\cos^{3}x}{3} + \\dfrac{\\cos^{5}x}{5} + C$", "$\\dfrac{\\cos^{3}x}{3} - \\dfrac{\\cos^{5}x}{5} + C$", "$-\\dfrac{\\cos^{2}x}{2} + \\dfrac{\\cos^{4}x}{4} + C$"],
+      a: 1,
+      e: "The power of $\\sin$ is odd, so keep one $\\sin x\\,dx$ and put $u = \\cos x$: the integrand becomes $-\\left(u^{2} - u^{4}\\right)du$, which integrates to $-\\dfrac{u^{3}}{3} + \\dfrac{u^{5}}{5} + C$."
+    },
+    {
+      q: "$\\displaystyle\\int \\sin^{2}x\\cos^{2}x\\,dx$ equals:",
+      o: ["$\\dfrac{x}{2} - \\dfrac{\\sin 4x}{8} + C$", "$\\dfrac{x}{8} + \\dfrac{\\sin 4x}{32} + C$", "$\\dfrac{x}{8} - \\dfrac{\\sin 4x}{32} + C$", "$\\dfrac{x}{4} - \\dfrac{\\sin 2x}{4} + C$"],
+      a: 2,
+      e: "Both powers are even, so nothing is left for a substitution. Write $\\sin^{2}x\\cos^{2}x = \\dfrac{1}{4}\\sin^{2}2x$ and then lower it again: $\\dfrac{1}{8}\\left(1 - \\cos 4x\\right)$, which gives $\\dfrac{x}{8} - \\dfrac{\\sin 4x}{32} + C$."
+    },
+    {
+      q: "$\\displaystyle\\int_{0}^{1}\\sqrt{1 - x^{2}}\\,dx$ equals:",
+      o: ["$\\dfrac{\\pi}{2}$", "$\\dfrac{\\pi}{8}$", "$1$", "$\\dfrac{\\pi}{4}$"],
+      a: 3,
+      e: "Put $x = \\sin\\theta$ and change the limits with it: $x = 0$ gives $\\theta = 0$ and $x = 1$ gives $\\theta = \\dfrac{\\pi}{2}$, so the integral is $\\displaystyle\\int_{0}^{\\pi/2}\\cos^{2}\\theta\\,d\\theta = \\dfrac{\\pi}{4}$. It is the area of a quarter of the unit circle."
     }
   ],
   ch6: [
