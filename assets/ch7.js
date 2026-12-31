@@ -147,7 +147,7 @@ window.CONTENT.chapters.push({
     },
     {
       t: "note",
-      x: "His own handwritten 3 x 3 Cramer page ends with z = 1 where its own determinants give z = -1 (the last determinant over the main one is -20 over 20). The rule on this page is the check: if the numbers on the page and the answer disagree, recompute the determinants, and trust the arithmetic."
+      x: "As a check, substitute the three values back into any one of the original equations. If the two sides do not match, recompute the determinants before writing the answer down."
     }
   ]
 });

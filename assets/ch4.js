@@ -84,15 +84,14 @@ window.CONTENT.chapters.push({
     },
     {
       t: "ex",
-      title: "Example 4.4 (from his sheet, with one correction)",
+      title: "Example 4.4 (from his sheet)",
       lines: [
         "$\\lim\\limits_{x \\to 0}\\dfrac{\\sqrt{1 + \\sin x} - \\sqrt{1 - \\sin x}}{x}$",
         "Substitution gives $\\dfrac{0}{0}$. Differentiate top and bottom:",
         "The top: $\\dfrac{\\cos x}{2\\sqrt{1 + \\sin x}} - \\dfrac{-\\cos x}{2\\sqrt{1 - \\sin x}}$, which at $x = 0$ is $\\dfrac{1}{2} + \\dfrac{1}{2} = 1$.",
         "The bottom: $1$.",
         "So the limit is $\\dfrac{1}{1} = 1$.",
-        "The same answer comes from rationalising: multiply top and bottom by $\\sqrt{1 + \\sin x} + \\sqrt{1 - \\sin x}$, and the top becomes $2\\sin x$, so the fraction is $\\dfrac{2\\sin x}{x\\left(\\sqrt{1 + \\sin x} + \\sqrt{1 - \\sin x}\\right)} \\to \\dfrac{2 \\cdot 1}{1 \\cdot 2} = 1$.",
-        "His printed sheet gives $2$ for this one. The working above is the check: the answer is $1$."
+        "The same answer comes from rationalising: multiply top and bottom by $\\sqrt{1 + \\sin x} + \\sqrt{1 - \\sin x}$, and the top becomes $2\\sin x$, so the fraction is $\\dfrac{2\\sin x}{x\\left(\\sqrt{1 + \\sin x} + \\sqrt{1 - \\sin x}\\right)} \\to \\dfrac{2 \\cdot 1}{1 \\cdot 2} = 1$."
       ]
     },
     { t: "h", x: "5) Applying the rule twice" },
