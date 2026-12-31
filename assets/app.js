@@ -354,11 +354,10 @@
   IC.diff = IC.ch2; IC.int = IC.ch5; IC.alg = IC.ch7; IC.geo = IC.ch9; IC.extra = IC.ch1;
   var NAV_ITEMS = [
     { nav: "home", href: "#/", name: "Home", desc: "Start here" },
-    { nav: "diff", href: "#/s/diff", name: "Differentiation", desc: "التفاضل · 7 topics" },
+    { nav: "diff", href: "#/s/diff", name: "Differentiation", desc: "التفاضل · 10 topics" },
     { nav: "int", href: "#/s/int", name: "Integration", desc: "التكامل · 10 topics" },
     { nav: "alg", href: "#/s/alg", name: "Algebra", desc: "الجبر · 2 topics" },
-    { nav: "geo", href: "#/s/geo", name: "Geometry", desc: "الهندسة · 3 topics" },
-    { nav: "extra", href: "#/s/extra", name: "Extra material", desc: "Limits, identities, conics" },
+    { nav: "geo", href: "#/s/geo", name: "Geometry", desc: "الهندسة · 4 topics" },
     { nav: "formulas", href: "#/formulas", name: "Formulas and constants", desc: "Every rule on one page" },
     { nav: "videos", href: "#/videos", name: "Videos", desc: "His video guide, chapter by chapter" },
     { nav: "capsule", href: "#/capsule", name: "Numbers and formulas", desc: "Constants and conversions" },
@@ -470,23 +469,7 @@
     });
     frag.appendChild(cards);
 
-    if (ST.extra) {
-      var shE = el("div", "sec-head");
-      shE.innerHTML = "<h2>" + esc(ST.extra.en) + " <span class=\"ar-mini\" dir=\"rtl\" lang=\"ar\">" + esc(ST.extra.ar) + "</span></h2><p class=\"hint\">Not on the course list, kept here so nothing is lost and nothing is in the way</p>";
-      frag.appendChild(shE);
-      var exWrap = el("div", "cards");
-      ST.extra.topics.forEach(function (t) {
-        var st = topicStats(t);
-        var a = el("a", "card");
-        a.href = "#/t/" + t.id;
-        a.innerHTML = '<span class="kicker">Extra</span><h3>' + esc(t.en) + "</h3>" +
-          '<span class="sc-ar" dir="rtl" lang="ar">' + esc(t.ar) + "</span>" +
-          "<p>" + fmt(t.intro) + "</p>" +
-          '<span class="card-foot"><span>' + qn(st.total) + '</span><span class="go">Open →</span></span>';
-        exWrap.appendChild(a);
-      });
-      frag.appendChild(exWrap);
-    }
+
 
     var sh2 = el("div", "sec-head");
     sh2.innerHTML = "<h2>Review tools</h2><p class=\"hint\">Before you sit the exam</p>";
@@ -530,7 +513,7 @@
     var si = SECTION_LIST.indexOf(sec);
     var head = el("section", "ch-head");
     head.innerHTML =
-      '<span class="kicker">' + (sec.id === "extra" ? "Beyond the course list" : "Section " + (si + 1) + " of " + ST.sections.length) + "</span>" +
+      '<span class="kicker">Section ' + (si + 1) + " of " + ST.sections.length + "</span>" +
       "<h1>" + esc(sec.en) + "</h1>" +
       '<p class="sec-ar-head" dir="rtl" lang="ar">' + esc(sec.ar) + "</p>" +
       "<p>" + fmt(sec.lede) + "</p>";
@@ -1237,7 +1220,10 @@
     stopExamTimer();
     var active = "home";
     if (parts.length === 0) { pageHome(); active = "home"; }
-    else if (parts[0] === "s" && parts[1]) { pageSection(parts[1]); active = parts[1]; }
+    else if (parts[0] === "s" && parts[1]) {
+      if (parts[1] === "extra") { location.replace("#/s/diff"); return; }
+      pageSection(parts[1]); active = parts[1];
+    }
     else if (parts[0] === "t" && parts[1]) {
       var tp = TOPIC_BY_ID[parts[1]];
       pageTopic(parts[1]);
