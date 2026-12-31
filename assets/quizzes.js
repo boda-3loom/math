@@ -726,5 +726,79 @@ window.QUIZZES = {
       a: 0,
       e: "With $h = k = 0$ the standard form is $x^2 + y^2 = r^2$, and $r^2 = 16$."
     }
+  ],
+  ch11: [
+    {
+      q: "For the parabola $x^2 = 32y$, the value of $a$ is:",
+      o: ["$8$", "$32$", "$4$", "$16$"],
+      a: 0,
+      e: "Comparing with $x^2 = 4ay$: $4a = 32$, so $a = 8$, and the parabola opens upwards."
+    },
+    {
+      q: "The focus of the parabola $x^2 = 32y$ is:",
+      o: ["$(0, 8)$", "$(8, 0)$", "$(0, 32)$", "$(0, 4)$"],
+      a: 0,
+      e: "For $x^2 = 4ay$ the focus is $(0, a)$, and $a = 8$."
+    },
+    {
+      q: "The directrix of the parabola $y^2 = -16x$ is:",
+      o: ["$x = 4$", "$x = -4$", "$x = -16$", "$y = 4$"],
+      a: 0,
+      e: "$4a = -16$ gives $a = -4$; for $y^2 = 4ax$ the directrix is $x = -a = 4$, and the curve opens to the left."
+    },
+    {
+      q: "The length of the latus rectum of $y^2 = -16x$ is:",
+      o: ["$16$", "$-16$", "$4$", "$64$"],
+      a: 0,
+      e: "The latus rectum is $|4a| = |-16| = 16$. A length is never negative, so the minus sign drops."
+    },
+    {
+      q: "The parabola $x^2 = 32y$ opens:",
+      o: ["Upwards", "Downwards", "To the right", "To the left"],
+      a: 0,
+      e: "It has the form $x^2 = 4ay$ with $a = 8 > 0$, and a positive $a$ in that form opens upwards."
+    },
+    {
+      q: "The equation $y^2 - 8x - 6y = 7$, written in standard form, is:",
+      o: ["$(y - 3)^2 = 8(x + 2)$", "$(y - 3)^2 = 8(x - 2)$", "$(y + 3)^2 = 8(x + 2)$", "$(y - 6)^2 = 8(x + 2)$"],
+      a: 0,
+      e: "$y^2 - 6y = 8x + 7$, and $y^2 - 6y = (y - 3)^2 - 9$, so $(y - 3)^2 = 8x + 16 = 8(x + 2)$."
+    },
+    {
+      q: "The vertex of that parabola $(y - 3)^2 = 8(x + 2)$ is:",
+      o: ["$(-2, 3)$", "$(2, -3)$", "$(-2, -3)$", "$(3, -2)$"],
+      a: 0,
+      e: "In $(y - \\beta)^2 = 4a(x - \\alpha)$ the vertex is $(\\alpha, \\beta)$, so here $\\alpha = -2$ and $\\beta = 3$."
+    },
+    {
+      q: "The focus of the parabola $(y - 3)^2 = 8(x + 2)$ is:",
+      o: ["$(0, 3)$", "$(-4, 3)$", "$(2, 3)$", "$(-2, 5)$"],
+      a: 0,
+      e: "$4a = 8$ gives $a = 2$, and the focus is $(\\alpha + a, \\beta) = (-2 + 2, 3) = (0, 3)$."
+    },
+    {
+      q: "The directrix of the parabola $(y - 3)^2 = 8(x + 2)$ is:",
+      o: ["$x = -4$", "$x = 0$", "$y = 3$", "$x = -2$"],
+      a: 0,
+      e: "The directrix is $x = \\alpha - a = -2 - 2 = -4$, the same distance from the vertex as the focus but on the other side."
+    },
+    {
+      q: "For the ellipse $\\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$, the foci are:",
+      o: ["$(\\pm 4, 0)$", "$(\\pm 5, 0)$", "$(0, \\pm 3)$", "$(\\pm 16, 0)$"],
+      a: 0,
+      e: "$a^2 = 25$, $b^2 = 9$, and for an ellipse $c^2 = a^2 - b^2 = 16$, so $c = 4$ and the foci are $(\\pm 4, 0)$."
+    },
+    {
+      q: "For the hyperbola $\\dfrac{x^2}{9} - \\dfrac{y^2}{16} = 1$, the foci are:",
+      o: ["$(\\pm 5, 0)$", "$(\\pm \\sqrt{7}, 0)$", "$(\\pm 3, 0)$", "$(\\pm 25, 0)$"],
+      a: 0,
+      e: "For a hyperbola $c^2 = a^2 + b^2 = 9 + 16 = 25$, so $c = 5$ and the foci are $(\\pm 5, 0)$, outside the vertices."
+    },
+    {
+      q: "The asymptotes of the hyperbola $\\dfrac{x^2}{9} - \\dfrac{y^2}{16} = 1$ are:",
+      o: ["$y = \\pm \\dfrac{4}{3}x$", "$y = \\pm \\dfrac{3}{4}x$", "$y = \\pm \\dfrac{16}{9}x$", "$y = \\pm 4x$"],
+      a: 0,
+      e: "The asymptotes are $y = \\pm \\dfrac{b}{a}x$ with $a = 3$ and $b = 4$, so $y = \\pm \\dfrac{4}{3}x$."
+    }
   ]
 };
