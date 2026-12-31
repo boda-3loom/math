@@ -134,5 +134,79 @@ window.QUIZZES = {
       a: 0,
       e: "Write it as $(x^{2} + 1)^{1/2}$ and use the chain rule: $\\dfrac{1}{2}(x^{2} + 1)^{-1/2} \\cdot 2x = \\dfrac{x}{\\sqrt{x^{2} + 1}}$. Forgetting the $2x$ gives the second option, which is the usual slip."
     }
+  ],
+  ch3: [
+    {
+      q: "If $x = t^{3}$ and $y = t^{2}$, find $\\dfrac{dy}{dx}$.",
+      o: ["$\\dfrac{2}{3t}$", "$\\dfrac{3t}{2}$", "$\\dfrac{2t}{3}$", "$\\dfrac{1}{3t^{2}}$"],
+      a: 0,
+      e: "$\\dfrac{dy}{dt} = 2t$ and $\\dfrac{dx}{dt} = 3t^{2}$, so $\\dfrac{dy}{dx} = \\dfrac{2t}{3t^{2}} = \\dfrac{2}{3t}$. The second option is the same fraction upside down, which is the usual slip."
+    },
+    {
+      q: "If $x = 1 - t$ and $y = t^{2}$, find $\\dfrac{dy}{dx}$.",
+      o: ["$2t$", "$-2t$", "$-t^{2}$", "$2$"],
+      a: 1,
+      e: "$\\dfrac{dy}{dt} = 2t$ and $\\dfrac{dx}{dt} = -1$, so $\\dfrac{dy}{dx} = \\dfrac{2t}{-1} = -2t$. The minus sign comes from $x$ decreasing as $t$ increases."
+    },
+    {
+      q: "If $x = a\\cos\\theta$ and $y = b\\sin\\theta$, find $\\dfrac{dy}{dx}$.",
+      o: ["$-\\dfrac{a}{b}\\tan\\theta$", "$-\\dfrac{b}{a}\\cot\\theta$", "$\\dfrac{b}{a}\\cot\\theta$", "$-\\dfrac{b}{a}\\tan\\theta$"],
+      a: 1,
+      e: "$\\dfrac{dy}{d\\theta} = b\\cos\\theta$ and $\\dfrac{dx}{d\\theta} = -a\\sin\\theta$, so $\\dfrac{dy}{dx} = -\\dfrac{b\\cos\\theta}{a\\sin\\theta} = -\\dfrac{b}{a}\\cot\\theta$."
+    },
+    {
+      q: "If $x = t + \\dfrac{1}{t}$ and $y = t - \\dfrac{1}{t}$, find $\\dfrac{dy}{dx}$.",
+      o: ["$\\dfrac{t^{2} - 1}{t^{2} + 1}$", "$\\dfrac{t^{2} + 1}{t^{2} - 1}$", "$-\\dfrac{t^{2} + 1}{t^{2} - 1}$", "$1$"],
+      a: 1,
+      e: "$\\dfrac{dy}{dt} = 1 + \\dfrac{1}{t^{2}}$ and $\\dfrac{dx}{dt} = 1 - \\dfrac{1}{t^{2}}$. Dividing and multiplying top and bottom by $t^{2}$ gives $\\dfrac{t^{2} + 1}{t^{2} - 1}$."
+    },
+    {
+      q: "If $x = \\sin t$ and $y = \\cos t$, find $\\dfrac{dy}{dx}$.",
+      o: ["$\\tan t$", "$-\\tan t$", "$-\\cot t$", "$\\cot t$"],
+      a: 1,
+      e: "$\\dfrac{dy}{dt} = -\\sin t$ and $\\dfrac{dx}{dt} = \\cos t$, so $\\dfrac{dy}{dx} = -\\dfrac{\\sin t}{\\cos t} = -\\tan t$."
+    },
+    {
+      q: "If $x = e^{t}$ and $y = e^{2t}$, find $\\dfrac{dy}{dx}$.",
+      o: ["$e^{t}$", "$2e^{t}$", "$2e^{2t}$", "$e^{2t}$"],
+      a: 1,
+      e: "$\\dfrac{dy}{dt} = 2e^{2t}$ and $\\dfrac{dx}{dt} = e^{t}$, so $\\dfrac{dy}{dx} = 2e^{t}$. Since $x = e^{t}$ this is also $2x$."
+    },
+    {
+      q: "If $x = \\ln t$ and $y = t^{2}$, find $\\dfrac{dy}{dx}$.",
+      o: ["$2t$", "$2t^{2}$", "$\\dfrac{2}{t}$", "$\\dfrac{t^{2}}{2}$"],
+      a: 1,
+      e: "$\\dfrac{dy}{dt} = 2t$ and $\\dfrac{dx}{dt} = \\dfrac{1}{t}$, so $\\dfrac{dy}{dx} = 2t \\div \\dfrac{1}{t} = 2t^{2}$."
+    },
+    {
+      q: "If $x = t^{2}$ and $y = t^{3}$, find $\\dfrac{d^{2}y}{dx^{2}}$.",
+      o: ["$\\dfrac{3t}{2}$", "$\\dfrac{3}{4t}$", "$\\dfrac{3}{2t}$", "$6t$"],
+      a: 1,
+      e: "$\\dfrac{dy}{dx} = \\dfrac{3t^{2}}{2t} = \\dfrac{3t}{2}$. Then $\\dfrac{d^{2}y}{dx^{2}} = \\dfrac{\\frac{3}{2}}{2t} = \\dfrac{3}{4t}$: differentiate with respect to $t$ and divide by $\\dfrac{dx}{dt}$ once more."
+    },
+    {
+      q: "If $x = \\cos 2t$ and $y = \\sin 2t$, find $\\dfrac{dy}{dx}$.",
+      o: ["$-\\cot 2t$", "$\\cot 2t$", "$-\\tan 2t$", "$-2\\cot 2t$"],
+      a: 0,
+      e: "$\\dfrac{dy}{dt} = 2\\cos 2t$ and $\\dfrac{dx}{dt} = -2\\sin 2t$. The 2 cancels, leaving $-\\dfrac{\\cos 2t}{\\sin 2t} = -\\cot 2t$."
+    },
+    {
+      q: "If $x = t^{2} + 1$ and $y = t^{3} - t$, find $\\dfrac{dy}{dx}$.",
+      o: ["$\\dfrac{3t^{2} - 1}{2t}$", "$\\dfrac{3t^{2} + 1}{2t}$", "$\\dfrac{3t^{2} - 1}{2}$", "$\\dfrac{t^{3} - t}{2t}$"],
+      a: 0,
+      e: "$\\dfrac{dy}{dt} = 3t^{2} - 1$ and $\\dfrac{dx}{dt} = 2t$, so $\\dfrac{dy}{dx} = \\dfrac{3t^{2} - 1}{2t}$."
+    },
+    {
+      q: "If $y = (\\sin^{-1}x)^{2}$, which equation does it satisfy?",
+      o: ["$(1 - x^{2})y'' - xy' = 0$", "$(1 - x^{2})y'' - xy' = 1$", "$(1 - x^{2})y'' - xy' = 2$", "$(1 - x^{2})y'' - xy' = 2x$"],
+      a: 2,
+      e: "Multiply $y' = \\dfrac{2\\sin^{-1}x}{\\sqrt{1 - x^{2}}}$ by $\\sqrt{1 - x^{2}}$, then differentiate again and multiply through by $\\sqrt{1 - x^{2}}$: $(1 - x^{2})y'' - xy' = 2$."
+    },
+    {
+      q: "If $x = \\sec\\sqrt{t}$ and $y = \\tan^{2}\\sqrt{t}$, find $\\dfrac{d^{2}y}{dx^{2}}$.",
+      o: ["$1$", "$2$", "$2x$", "$\\sec^{2}\\sqrt{t}$"],
+      a: 1,
+      e: "Since $\\sec^{2}\\sqrt{t} = 1 + \\tan^{2}\\sqrt{t}$, we have $y = x^{2} - 1$. Then $y' = 2x$ and $y'' = 2$, a constant."
+    }
   ]
 };
