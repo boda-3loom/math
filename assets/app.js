@@ -3,6 +3,7 @@
   var C = window.CONTENT || { chapters: [] };
   var QZ = window.QUIZZES || {};
   var EXAM = window.EXAM || [];
+  var WR = window.WRITING || { sections: [] };
   var main = document.getElementById("main");
 
   /* ---------- the four sections and their topics ---------- */
@@ -195,7 +196,7 @@
     if (loadSubmitted()) {
       var ea = loadAnswers();
       EXAM.forEach(function (q, i) {
-        if (ea[i] != null && ea[i] !== q.a) out.push({ src: "The full exam", q: q, given: ea[i] });
+        if (ea[i] != null && ea[i] !== q.a) out.push({ src: "MCQ Questions", q: q, given: ea[i] });
       });
     }
     return out;
@@ -349,29 +350,31 @@
     mistakes: '<path d="M12 3.5 2.6 20h18.8z"/><path d="M12 9.2v4.6M12 17.1v.4"/>',
     wrong: '<circle cx="12" cy="12" r="8.6"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/>',
     exam: '<circle cx="12" cy="13" r="8"/><path d="M12 8.8V13l3 1.9M9 2.8h6"/>',
+    writing: '<path d="M4.6 19.4l1-4.1 9.8-9.8a2.15 2.15 0 0 1 3 3l-9.8 9.8z"/><path d="M13.4 6.6l3 3"/>',
     finalqs: '<path d="M6.4 3h8.2l4 4v13a1 1 0 0 1-1 1H6.4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14.6 3v4h4"/><path d="M8.8 13.7l2.1 2.1 4.1-4.4"/>'
   };
   IC.diff = IC.ch2; IC.int = IC.ch5; IC.alg = IC.ch7; IC.geo = IC.ch9; IC.extra = IC.ch1;
   var NAV_ITEMS = [
     { nav: "home", href: "#/", name: "Home", desc: "Start here" },
-    { nav: "diff", href: "#/s/diff", name: "Differentiation", desc: "التفاضل · 10 topics" },
-    { nav: "int", href: "#/s/int", name: "Integration", desc: "التكامل · 10 topics" },
-    { nav: "alg", href: "#/s/alg", name: "Algebra", desc: "الجبر · 2 topics" },
-    { nav: "geo", href: "#/s/geo", name: "Geometry", desc: "الهندسة · 4 topics" },
+    { nav: "diff", href: "#/s/diff", name: "Differentiation", desc: SECTION_BY_ID.diff.topics.length + " topics · <span dir=\"rtl\" lang=\"ar\">التفاضل</span>" },
+    { nav: "int", href: "#/s/int", name: "Integration", desc: SECTION_BY_ID.int.topics.length + " topics · <span dir=\"rtl\" lang=\"ar\">التكامل</span>" },
+    { nav: "alg", href: "#/s/alg", name: "Algebra", desc: SECTION_BY_ID.alg.topics.length + " topics · <span dir=\"rtl\" lang=\"ar\">الجبر</span>" },
+    { nav: "geo", href: "#/s/geo", name: "Geometry", desc: SECTION_BY_ID.geo.topics.length + " topics · <span dir=\"rtl\" lang=\"ar\">الهندسة</span>" },
     { nav: "formulas", href: "#/formulas", name: "Formulas and constants", desc: "Every rule on one page" },
     { nav: "videos", href: "#/videos", name: "Videos", desc: "His video guide, chapter by chapter" },
     { nav: "capsule", href: "#/capsule", name: "Numbers and formulas", desc: "Constants and conversions" },
     { nav: "mistakes", href: "#/mistakes", name: "Mistakes bank", desc: "Common exam mistakes" },
     { nav: "wrong", href: "#/wrong", name: "My wrong answers", desc: "Review what you missed" },
     { nav: "finalqs", href: "#/finalqs", name: "Exam papers", desc: "Model B1 solved, more papers to come" },
-    { nav: "exam", href: "#/exam", name: "Full exam", desc: EXAM.length + " questions · 80 minutes", exam: true }
+    { nav: "exam", href: "#/exam", name: "MCQ Questions", desc: EXAM.length + " questions · 80 minutes", exam: true },
+    { nav: "writing", href: "#/writing", name: "Writing Questions", desc: writingTotal() + " written questions · full solutions", writing: true }
   ];
   function navGrid(active) {
     var wrap = el("section", "navgrid-wrap");
     wrap.setAttribute("aria-label", "Sections");
     var g = el("div", "navgrid");
     NAV_ITEMS.forEach(function (it) {
-      var a = el("a", "ng-card" + (it.exam ? " ng-exam" : "") + (it.nav === active ? " on" : ""));
+      var a = el("a", "ng-card" + (it.exam ? " ng-exam" : "") + (it.writing ? " ng-write" : "") + (it.nav === active ? " on" : ""));
       a.href = it.href;
       if (it.nav === active) a.setAttribute("aria-current", "page");
       a.innerHTML = '<span class="ng-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + IC[it.nav] + "</svg></span>" +
@@ -398,10 +401,10 @@
       '<span class="eyebrow">General Mathematics · four sections</span>' +
       "<h1>Interactive final review</h1>" +
       '<p class="hero-ar" dir="rtl" lang="ar">كل ما يخص الرياضة العامة مع شرح مبسط وأسئلة تدريبية على كل جزء مع إجاباتها الدقيقة وتقييم لمستواك</p>' +
-      '<p class="lede">The course split the way the syllabus splits it: Differentiation, Integration, Algebra and Geometry. Every topic has an explanation, worked examples, and questions that mark themselves and explain the answer, and the full exam at the end scores you and breaks the result down by section.</p>' +
+      '<p class="lede">The course split the way the syllabus splits it: Differentiation, Integration, Algebra and Geometry. Every topic has an explanation, worked examples, and questions that mark themselves and explain the answer. At the end there are two papers: the MCQ Questions, forty multiple-choice questions on a timer that score you and break the result down by section, and the Writing Questions, forty written questions with a full solution behind every one.</p>' +
       '<div class="hero-cta">' +
       '<a class="btn btn-primary" href="#/s/diff">Start with Differentiation</a>' +
-      '<a class="btn btn-ghost" href="#/exam">Try the full exam</a>' +
+      '<a class="btn btn-ghost" href="#/exam">Try the MCQ questions</a>' +
       "</div>";
     frag.appendChild(hero);
 
@@ -439,7 +442,7 @@
       ["4", "main sections"],
       [String(ALL_TOPICS.length), "topics inside them"],
       [String(nQ), "questions on the topics"],
-      [String(EXAM.length), "questions in the full exam"]
+      [String(EXAM.length), "questions in the MCQ paper"]
     ].forEach(function (s) {
       var d = el("div", "stat");
       d.appendChild(el("b", null, s[0]));
@@ -495,8 +498,12 @@
     tools.appendChild(t2);
     var t3 = el("a", "card gold");
     t3.href = "#/exam";
-    t3.innerHTML = '<span class="kicker">Assessment</span><h3>The full exam</h3><p>' + EXAM.length + ' multiple choice questions on the whole course, marked for you with a score and an analysis of every section.</p><span class="card-foot"><span>' + EXAM.length + ' questions</span><span class="go">Start →</span></span>';
+    t3.innerHTML = '<span class="kicker">Assessment · multiple choice</span><h3>MCQ Questions</h3><p>' + EXAM.length + ' multiple choice questions on the whole course, on a timer, marked for you with a score and an analysis of every section.</p><span class="card-foot"><span>' + EXAM.length + ' questions · 80 minutes</span><span class="go">Start →</span></span>';
     tools.appendChild(t3);
+    var t3b = el("a", "card gold");
+    t3b.href = "#/writing";
+    t3b.innerHTML = '<span class="kicker">Assessment · written</span><h3>Writing Questions</h3><p>' + writingTotal() + ' written questions on the four sections, each with the full solution behind a button: every step, and the check that proves the answer.</p><span class="card-foot"><span>' + writingTotal() + ' questions</span><span class="go">Open →</span></span>';
+    tools.appendChild(t3b);
     var t4 = el("a", "card gold");
     t4.href = "#/finalqs";
     var nFq = fqTotalCount().total;
@@ -549,7 +556,7 @@
       var bn = el("a", "btn btn-solid", esc(next.en) + " \u2192");
       bn.href = "#/s/" + next.id; nav.appendChild(bn);
     } else {
-      var be = el("a", "btn btn-solid", "The full exam \u2192");
+      var be = el("a", "btn btn-solid", "MCQ Questions \u2192");
       be.href = "#/exam"; nav.appendChild(be);
     }
     main.appendChild(nav);
@@ -611,7 +618,7 @@
       var bn = el("a", "btn btn-solid", esc(next.en) + " \u2192");
       bn.href = "#/t/" + next.id; nav.appendChild(bn);
     } else {
-      var be = el("a", "btn btn-solid", "The full exam \u2192");
+      var be = el("a", "btn btn-solid", "MCQ Questions \u2192");
       be.href = "#/exam"; nav.appendChild(be);
     }
     main.appendChild(nav);
@@ -627,7 +634,7 @@
     var head = el("section", "ch-head");
     head.innerHTML =
       '<span class="kicker">Review</span><h1>My wrong answers</h1>' +
-      "<p>Every question you answered wrong, in a topic's questions or in the full exam, with your answer, the correct answer and the explanation. It saves itself, so it is still here when you come back.</p>" +
+      "<p>Every question you answered wrong, in a topic's questions or in the MCQ questions, with your answer, the correct answer and the explanation. It saves itself, so it is still here when you come back.</p>" +
       '<p class="ar-inline" dir="rtl" lang="ar">كل سؤال تجاوبه غلط في أسئلة المواضيع أو في الامتحان بيتجمع هنا مع إجابتك والإجابة الصح والتفسير، ويفضل محفوظ على الجهاز.</p>';
     main.appendChild(head);
 
@@ -795,7 +802,8 @@
     var shell = el("section", "exam-shell");
 
     var head = el("div");
-    head.innerHTML = '<h1 style="font-size:clamp(22px,3.4vw,30px);margin-bottom:6px">The full exam</h1>' +
+    head.innerHTML = '<h1 style="font-size:clamp(22px,3.4vw,30px);margin-bottom:6px">MCQ Questions</h1>' +
+      '<div class="exam-sub">Multiple choice · ' + EXAM.length + ' questions · 80 minutes · one mark each</div>' +
       '<p style="color:#3d534f;margin:0 0 14px">' + EXAM.length + ' multiple choice questions on the whole course. Answer what you know and leave the rest, then press "Check my answers" to see your score and the breakdown by section.</p>' +
       '<p style="color:#3d534f;margin:0 0 14px">You have <b>80 minutes</b>. The clock starts the moment you open the exam and it keeps running if you leave the page and come back, so the time you see is the time you really have left. When it reaches zero the exam is handed in on its own.</p>';
     shell.appendChild(head);
@@ -1171,7 +1179,7 @@
     again.type = "button";
     var toHome = el("a", "btn btn-line", "Back to the sections");
     toHome.href = "#/";
-    var toExam = el("a", "btn btn-line", "The full exam");
+    var toExam = el("a", "btn btn-line", "MCQ Questions");
     toExam.href = "#/exam";
     end.appendChild(again);
     end.appendChild(toHome);
@@ -1189,6 +1197,87 @@
       route();
     });
     paintTotals();
+    window.scrollTo({ top: 0 });
+  }
+
+  /* ---------- writing questions ---------- */
+  function writingTotal() {
+    return (WR.sections || []).reduce(function (n, s) { return n + (s.questions || []).length; }, 0);
+  }
+  function pageWriting() {
+    var W = WR.meta || {};
+    var head = el("section", "ch-head");
+    head.innerHTML =
+      '<span class="kicker">Written paper</span>' +
+      "<h1>Writing Questions</h1>" +
+      '<div class="en">' + writingTotal() + " written questions · a full solution for every one</div>" +
+      "<p>" + fmt(W.lede || "") + "</p>" +
+      '<p class="ar-inline" dir="rtl" lang="ar">' + fmt(W.ar || "") + "</p>";
+    main.appendChild(head);
+
+    if (W.note) {
+      var nb = el("div", "wq-note");
+      nb.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6 4 7v5.6c0 4.4 3.2 7.2 8 8.4 4.8-1.2 8-4 8-8.4V7z"/><path d="M8.6 12.2l2.4 2.4 4.4-4.8"/></svg><span>' + fmt(W.note) + "</span>";
+      main.appendChild(nb);
+    }
+
+    var num = 0;
+    (WR.sections || []).forEach(function (sec) {
+      var box = el("section", "quiz wq-box");
+      var qh = el("div", "quiz-head");
+      qh.appendChild(el("h3", null, esc(sec.en) + ' <span class="wq-ar" dir="rtl" lang="ar">' + esc(sec.ar) + "</span>"));
+      qh.appendChild(el("span", "count", sec.questions.length + " questions"));
+      box.appendChild(qh);
+      if (sec.lede) box.appendChild(el("p", "wq-lede", fmt(sec.lede)));
+
+      sec.questions.forEach(function (item) {
+        num++;
+        var card = el("div", "wq-item");
+        var top = el("div", "wq-top");
+        top.appendChild(el("div", "wq-q", '<span class="qn">' + num + ".</span>" + fmt(item.q)));
+
+        var btn = el("button", "wq-btn");
+        btn.type = "button";
+        btn.setAttribute("aria-expanded", "false");
+        btn.innerHTML = '<svg class="wq-chev" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5.5l7 6.5-7 6.5"/></svg><span>عرض الإجابة</span>';
+        top.appendChild(btn);
+        card.appendChild(top);
+
+        var sol = el("div", "wq-sol");
+        sol.hidden = true;
+        var inner = el("div", "wq-sol-in");
+        inner.appendChild(el("div", "wq-sol-lab", "الحل الكامل · Full solution"));
+        inner.appendChild(renderBlocks(item.b));
+        sol.appendChild(inner);
+        card.appendChild(sol);
+
+        btn.addEventListener("click", function () {
+          var open = btn.getAttribute("aria-expanded") === "true";
+          btn.setAttribute("aria-expanded", open ? "false" : "true");
+          card.classList.toggle("open", !open);
+          sol.hidden = open;
+          if (!open) {
+            var top2 = card.getBoundingClientRect().top;
+            if (top2 < 0) card.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+        box.appendChild(card);
+      });
+      main.appendChild(box);
+    });
+
+    var end = el("div", "quiz-foot");
+    var toExam = el("a", "btn btn-line", "MCQ Questions");
+    toExam.href = "#/exam";
+    var toHome = el("a", "btn btn-line", "Back to the sections");
+    toHome.href = "#/";
+    var toF = el("a", "btn btn-line", "Formulas and constants");
+    toF.href = "#/formulas";
+    end.appendChild(toExam);
+    end.appendChild(toF);
+    end.appendChild(toHome);
+    main.appendChild(end);
+
     window.scrollTo({ top: 0 });
   }
 
@@ -1259,6 +1348,7 @@
       active = "videos";
     }
     else if (parts[0] === "finalqs") { pageFinalQs(); active = "finalqs"; }
+    else if (parts[0] === "writing") { pageWriting(); active = "writing"; }
     else if (parts[0] === "exam") { pageExam(); active = "exam"; }
     else if (/^q\d+$/.test(parts[0])) {
       pageExam(); active = "exam";
@@ -1274,7 +1364,7 @@
     if (!h.startsWith("/exam") && !/^q\d+$/.test(h)) window.scrollTo({ top: 0 });
     refreshSwipeHints();
     document.title = (C.meta && C.meta.title ? C.meta.title + " — " : "") +
-      (parts[0] === "s" ? (SECTION_BY_ID[parts[1]] ? SECTION_BY_ID[parts[1]].en : "") : parts[0] === "t" ? (TOPIC_BY_ID[parts[1]] ? TOPIC_BY_ID[parts[1]].en : "") : parts[0] === "exam" ? "The full exam" : parts[0] === "capsule" ? "Numbers capsule" : parts[0] === "mistakes" ? "Mistakes bank" : parts[0] === "wrong" ? "My wrong answers" : parts[0] === "formulas" ? "Formulas and constants" : parts[0] === "finalqs" ? "Final exam questions" : parts[0] === "videos" ? "Videos — فيديوهات شرح لمنهج الرياضة كامل" : "Home");
+      (parts[0] === "s" ? (SECTION_BY_ID[parts[1]] ? SECTION_BY_ID[parts[1]].en : "") : parts[0] === "t" ? (TOPIC_BY_ID[parts[1]] ? TOPIC_BY_ID[parts[1]].en : "") : parts[0] === "exam" ? "MCQ Questions" : parts[0] === "capsule" ? "Numbers capsule" : parts[0] === "mistakes" ? "Mistakes bank" : parts[0] === "wrong" ? "My wrong answers" : parts[0] === "formulas" ? "Formulas and constants" : parts[0] === "writing" ? "Writing Questions" : parts[0] === "finalqs" ? "Exam papers" : parts[0] === "videos" ? "Videos — فيديوهات شرح لمنهج الرياضة كامل" : "Home");
   }
 
   document.getElementById("menuBtn").addEventListener("click", function () {
