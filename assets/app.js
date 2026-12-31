@@ -349,7 +349,7 @@
     capsule: '<path d="M9 3 7 21M17 3l-2 18M3.5 8.5h17M3 15.5h17"/>',
     mistakes: '<path d="M12 3.5 2.6 20h18.8z"/><path d="M12 9.2v4.6M12 17.1v.4"/>',
     wrong: '<circle cx="12" cy="12" r="8.6"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/>',
-    exam: '<circle cx="12" cy="13" r="8"/><path d="M12 8.8V13l3 1.9M9 2.8h6"/>',
+    exam: '<rect x="3.4" y="3.2" width="17.2" height="17.6" rx="2.4"/><circle cx="7.6" cy="8.2" r="1.1"/><circle cx="7.6" cy="12" r="1.1"/><circle cx="7.6" cy="15.8" r="1.1"/><path d="M11 8.2h6M11 12h6M11 15.8h3.6"/>',
     writing: '<path d="M4.6 19.4l1-4.1 9.8-9.8a2.15 2.15 0 0 1 3 3l-9.8 9.8z"/><path d="M13.4 6.6l3 3"/>',
     finalqs: '<path d="M6.4 3h8.2l4 4v13a1 1 0 0 1-1 1H6.4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14.6 3v4h4"/><path d="M8.8 13.7l2.1 2.1 4.1-4.4"/>'
   };
