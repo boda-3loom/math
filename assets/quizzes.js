@@ -578,5 +578,79 @@ window.QUIZZES = {
       a: 0,
       e: "The conjugate $2 + 3i$ is also a root, giving the factor $x^2 - 4x + 13$; dividing leaves $x^2 - 5x + 6 = (x - 2)(x - 3)$."
     }
+  ],
+  ch9: [
+    {
+      q: "The distance between the points $A(2, 3)$ and $B(4, 1)$ is:",
+      o: ["$2\\sqrt{2}$", "$4$", "$\\sqrt{10}$", "$2$"],
+      a: 0,
+      e: "$AB = \\sqrt{(2 - 4)^2 + (3 - 1)^2} = \\sqrt{4 + 4} = \\sqrt{8} = 2\\sqrt{2}$."
+    },
+    {
+      q: "The slope of the line joining $(2, 3)$ and $(4, 1)$ is:",
+      o: ["$1$", "$-1$", "$-2$", "$\\dfrac{1}{2}$"],
+      a: 1,
+      e: "$m = \\dfrac{1 - 3}{4 - 2} = -1$, so the line falls as $x$ grows."
+    },
+    {
+      q: "The slope of the line $3x + 4y - 7 = 0$ is:",
+      o: ["$\\dfrac{3}{4}$", "$-\\dfrac{4}{3}$", "$-\\dfrac{3}{4}$", "$\\dfrac{4}{3}$"],
+      a: 2,
+      e: "From the general form $m = -\\dfrac{a}{b} = -\\dfrac{3}{4}$. The $y$-intercept is $-\\dfrac{c}{b} = \\dfrac{7}{4}$."
+    },
+    {
+      q: "The perpendicular distance from the point $(2, -1)$ to the line $3x + y - 2 = 0$ is:",
+      o: ["$\\dfrac{3}{\\sqrt{10}}$", "$\\dfrac{3}{2}$", "$\\dfrac{1}{\\sqrt{10}}$", "$3$"],
+      a: 0,
+      e: "$d = \\dfrac{|3(2) + (-1) - 2|}{\\sqrt{3^2 + 1^2}} = \\dfrac{3}{\\sqrt{10}} = \\dfrac{3\\sqrt{10}}{10}$."
+    },
+    {
+      q: "The distance between the parallel lines $2x - 3y - 6 = 0$ and $4x - 6y - 24 = 0$ is:",
+      o: ["$\\dfrac{18}{\\sqrt{13}}$", "$\\dfrac{6}{\\sqrt{13}}$", "$\\dfrac{12}{\\sqrt{13}}$", "$\\dfrac{3}{\\sqrt{13}}$"],
+      a: 1,
+      e: "Divide the second equation by 2 first: $2x - 3y - 12 = 0$, then $d = \\dfrac{|-6 + 12|}{\\sqrt{13}} = \\dfrac{6}{\\sqrt{13}}$. Dividing only $a$ and $b$ and leaving $c$ alone is the mistake that gives $\\dfrac{18}{\\sqrt{13}}$."
+    },
+    {
+      q: "The angle between the lines $y = 2x + 1$ and $y = -3x + 2$ is:",
+      o: ["$30^\\circ$", "$60^\\circ$", "$90^\\circ$", "$45^\\circ$"],
+      a: 3,
+      e: "$\\tan\\theta = \\left|\\dfrac{2 - (-3)}{1 + (2)(-3)}\\right| = \\dfrac{5}{5} = 1$, so $\\theta = 45^\\circ$."
+    },
+    {
+      q: "The equation $ax^2 + 2hxy + by^2 + 2gx + 2fy + c = 0$ represents a pair of straight lines exactly when:",
+      o: ["$h^2 = ab$", "$a + b = 0$", "$\\Delta = \\begin{vmatrix} a & h & g \\\\ h & b & f \\\\ g & f & c \\end{vmatrix} = 0$", "$h^2 > ab$"],
+      a: 2,
+      e: "The determinant of the coefficients vanishing is the condition for the expression to split into two real linear factors. The other conditions are about the angle between the pair once it is one."
+    },
+    {
+      q: "For the pair of lines $ax^2 + 2hxy + by^2 + 2gx + 2fy + c = 0$, the two lines are parallel when:",
+      o: ["$h^2 = ab$", "$a + b = 0$", "$h^2 = -ab$", "$ab = 0$"],
+      a: 0,
+      e: "The angle formula is $\\tan\\theta = \\dfrac{2\\sqrt{h^2 - ab}}{a + b}$, so $h^2 = ab$ makes $\\tan\\theta = 0$ and $\\theta = 0$."
+    },
+    {
+      q: "For the same pair of lines, the two lines are perpendicular when:",
+      o: ["$h^2 = ab$", "$a = b$", "$h = 0$", "$a + b = 0$"],
+      a: 3,
+      e: "$a + b = 0$ makes the denominator of the angle formula vanish, which is the algebraic signal that $\\theta = \\dfrac{\\pi}{2}$."
+    },
+    {
+      q: "The distance between the two lines of the pair $4x^2 + 4xy + y^2 + 8x + 4y + 3 = 0$ is:",
+      o: ["$\\dfrac{2}{\\sqrt{5}}$", "$\\dfrac{4}{\\sqrt{5}}$", "$\\dfrac{2}{5}$", "$\\dfrac{1}{\\sqrt{5}}$"],
+      a: 0,
+      e: "The expression factors as $(2x + y + 1)(2x + y + 3)$, so the lines are $2x + y + 1 = 0$ and $2x + y + 3 = 0$ and $d = \\dfrac{|1 - 3|}{\\sqrt{5}} = \\dfrac{2}{\\sqrt{5}}$."
+    },
+    {
+      q: "The equation $2x^2 - 3xy + y^2 - 3x + y - 2 = 0$ represents the two lines:",
+      o: ["$2x - y + 1 = 0$ and $x - y - 2 = 0$", "$2x + y - 1 = 0$ and $x + y + 2 = 0$", "$2x - y - 1 = 0$ and $x - y + 2 = 0$", "$x - 2y + 1 = 0$ and $x - y - 2 = 0$"],
+      a: 0,
+      e: "Write $(2x - y + m)(x - y + n)$: the coefficient of $x$ gives $2n + m = -3$, the coefficient of $y$ gives $-n - m = 1$, and the constant gives $mn = -2$. Solving gives $m = 1$ and $n = -2$."
+    },
+    {
+      q: "The two lines $2x - y + 1 = 0$ and $x - y - 2 = 0$ meet at the point:",
+      o: ["$(-3, -5)$", "$(3, 5)$", "$(-3, 5)$", "$(3, -5)$"],
+      a: 0,
+      e: "Subtracting the second equation from the first gives $x + 3 = 0$, so $x = -3$, and then $y = x - 2 = -5$. Check: $2(-3) - (-5) + 1 = 0$."
+    }
   ]
 };
