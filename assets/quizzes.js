@@ -285,6 +285,25 @@ window.QUIZZES = {
   ],
   ch5: [
     {
+      q: "$\\displaystyle\\int \\tan^{2}x\\sec^{4}x\\,dx$ equals:",
+      o: ["$\\dfrac{\\tan^{5}x}{5} + C$", "$\\dfrac{\\tan^{3}x}{3} + \\dfrac{\\tan^{5}x}{5} + C$", "$\\dfrac{\\sec^{3}x}{3} + \\dfrac{\\sec^{5}x}{5} + C$", "$\\dfrac{\\tan^{3}x}{3} - \\dfrac{\\tan^{5}x}{5} + C$"],
+      a: 1,
+      e: "The power of $\\sec$ is even, so keep $\\sec^{2}x\\,dx$ and write the rest as $1 + \\tan^{2}x$; with $u = \\tan x$ the integral is $\\displaystyle\\int(u^{2} + u^{4})du = \\dfrac{\\tan^{3}x}{3} + \\dfrac{\\tan^{5}x}{5} + C$."
+    },
+    {
+      q: "For $\\displaystyle\\int \\tan^{n}x\\sec^{m}x\\,dx$ with $m$ even, the right step is to:",
+      o: ["Keep $\\sec x\\tan x\\,dx$ and substitute $u = \\sec x$", "Keep $\\tan x\\,dx$ and substitute $u = \\sec x$", "Keep $\\sec^{2}x\\,dx$ and substitute $u = \\tan x$", "Use integration by parts"],
+      a: 2,
+      e: "An even power of $\\sec$ lets one $\\sec^{2}x$ be kept for the differential, and the remaining $\\sec^{2}$ factors become $1 + \\tan^{2}x$; the substitution is $u = \\tan x$."
+    },
+    {
+      q: "$\\displaystyle\\int \\left(\\sec x + \\tan x\\right)^{10}\\sec x\\,dx$ equals:",
+      o: ["$\\dfrac{\\left(\\sec x + \\tan x\\right)^{10}}{10} + C$", "$\\dfrac{\\left(\\sec x + \\tan x\\right)^{11}}{11} + C$", "$\\dfrac{\\left(\\sec x + \\tan x\\right)^{9}}{9} + C$", "$\\dfrac{1}{2}\\left(\\sec x + \\tan x\\right)^{10} + C$"],
+      a: 0,
+      e: "With $u = \\sec x + \\tan x$, $du = \\sec x\\left(\\sec x + \\tan x\\right)dx = u\\sec x\\,dx$, so $\\sec x\\,dx = \\dfrac{du}{u}$ and the integrand becomes $u^{9}du$."
+    },
+
+    {
       q: "Find $\\displaystyle\\int x e^{x}\\,dx$.",
       o: ["$(x - 1)e^{x} + c$", "$(x + 1)e^{x} + c$", "$xe^{x} + c$", "$x e^{x} + x + c$"],
       a: 0,
@@ -802,6 +821,31 @@ window.QUIZZES = {
     }
   ],
   ch12: [
+    {
+      q: "$\\sin x\\cos y$, written as a sum, is:",
+      o: ["$\\dfrac{1}{2}\\left[\\sin(x+y) + \\sin(x-y)\\right]$", "$\\dfrac{1}{2}\\left[\\sin(x+y) - \\sin(x-y)\\right]$", "$\\dfrac{1}{2}\\left[\\cos(x-y) - \\cos(x+y)\\right]$", "$\\dfrac{1}{2}\\left[\\cos(x-y) + \\cos(x+y)\\right]$"],
+      a: 0,
+      e: "Adding $\\sin(x+y) = \\sin x\\cos y + \\cos x\\sin y$ to $\\sin(x-y) = \\sin x\\cos y - \\cos x\\sin y$ gives $2\\sin x\\cos y$, so $\\sin x\\cos y = \\dfrac{1}{2}\\left[\\sin(x+y) + \\sin(x-y)\\right]$."
+    },
+    {
+      q: "$\\sin 75^\\circ$ equals:",
+      o: ["$\\dfrac{\\sqrt{6} - \\sqrt{2}}{4}$", "$\\dfrac{\\sqrt{6} + \\sqrt{2}}{4}$", "$\\dfrac{\\sqrt{2}}{2}$", "$\\dfrac{\\sqrt{3}}{2}$"],
+      a: 1,
+      e: "$\\sin 75^\\circ = \\sin(45^\\circ + 30^\\circ) = \\dfrac{\\sqrt{2}}{2}\\cdot\\dfrac{\\sqrt{3}}{2} + \\dfrac{\\sqrt{2}}{2}\\cdot\\dfrac{1}{2} = \\dfrac{\\sqrt{6} + \\sqrt{2}}{4}$."
+    },
+    {
+      q: "$\\cos^{-1}\\left(-\\dfrac{1}{2}\\right)$ equals:",
+      o: ["$-\\dfrac{\\pi}{3}$", "$\\dfrac{\\pi}{3}$", "$\\dfrac{2\\pi}{3}$", "$\\dfrac{5\\pi}{3}$"],
+      a: 2,
+      e: "Both $\\dfrac{2\\pi}{3}$ and $-\\dfrac{2\\pi}{3}$ have cosine $-\\dfrac{1}{2}$, but the range of $\\cos^{-1}$ is $[0, \\pi]$, so the answer is $\\dfrac{2\\pi}{3}$."
+    },
+    {
+      q: "Which statement is correct?",
+      o: ["$\\sin^{-1}x = \\dfrac{1}{\\sin x}$", "$\\sin x = \\left(\\sin x\\right)^{-1}$", "$\\sin^{-1}x$ means the angle whose sine is $x$", "$\\sin^{-1}x = \\csc x$"],
+      a: 2,
+      e: "A $-1$ on the name of a function means the inverse function; a $-1$ on a value means the reciprocal. So $\\sin^{-1}x \\ne \\dfrac{1}{\\sin x}$ and $\\sin^{-1}x \\ne \\csc x$."
+    },
+
     {
       q: "$\\cos^2 x$, written in terms of $\\cos 2x$, is:",
       o: ["$\\dfrac{1}{2}\\left(1 + \\cos 2x\\right)$", "$\\dfrac{1}{2}\\left(1 - \\cos 2x\\right)$", "$1 - \\cos 2x$", "$2\\cos 2x$"],
