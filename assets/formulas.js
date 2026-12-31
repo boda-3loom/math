@@ -68,12 +68,15 @@
       h: "Trigonometry",
       items: [
         { n: "Pythagorean identities", v: "$\\sin^{2}x + \\cos^{2}x = 1 \\quad 1 + \\tan^{2}x = \\sec^{2}x \\quad 1 + \\cot^{2}x = \\csc^{2}x$" },
+        { n: "The six functions", v: "$\\tan x = \\dfrac{\\sin x}{\\cos x} \\quad \\cot x = \\dfrac{\\cos x}{\\sin x} \\quad \\csc x = \\dfrac{1}{\\sin x} \\quad \\sec x = \\dfrac{1}{\\cos x}$" },
+        { n: "Odd and even", v: "$\\sin(-x) = -\\sin x \\quad \\tan(-x) = -\\tan x \\quad \\cos(-x) = \\cos x$" },
         { n: "Double angle", v: "$\\sin 2x = 2\\sin x\\cos x$", note: "and $\\cos 2x = \\cos^{2}x - \\sin^{2}x = 1 - 2\\sin^{2}x = 2\\cos^{2}x - 1$" },
         { n: "Half angle", v: "$\\sin^{2}x = \\dfrac{1 - \\cos 2x}{2} \\qquad \\cos^{2}x = \\dfrac{1 + \\cos 2x}{2}$" },
         { n: "Sum and difference", v: "$\\sin(A \\pm B) = \\sin A\\cos B \\pm \\cos A\\sin B \\qquad \\cos(A \\pm B) = \\cos A\\cos B \\mp \\sin A\\sin B$" },
         { n: "Tangent of a sum", v: "$\\tan(A \\pm B) = \\dfrac{\\tan A \\pm \\tan B}{1 \\mp \\tan A\\tan B}$" },
         { n: "Products to sums", v: "$\\sin A\\cos B = \\dfrac{1}{2}\\left[\\sin(A + B) + \\sin(A - B)\\right]$", note: "and $\\cos A\\cos B = \\dfrac{1}{2}\\left[\\cos(A + B) + \\cos(A - B)\\right]$, $\\sin A\\sin B = \\dfrac{1}{2}\\left[\\cos(A - B) - \\cos(A + B)\\right]$" },
-        { n: "The tangent half-angle substitution", v: "$t = \\tan\\dfrac{x}{2} \\Rightarrow \\sin x = \\dfrac{2t}{1 + t^{2}}, \\; \\cos x = \\dfrac{1 - t^{2}}{1 + t^{2}}$" }
+        { n: "The tangent half-angle substitution", v: "$t = \\tan\\dfrac{x}{2} \\Rightarrow \\sin x = \\dfrac{2t}{1 + t^{2}}, \\; \\cos x = \\dfrac{1 - t^{2}}{1 + t^{2}}$" },
+        { n: "Inverse trigonometric functions", v: "$\\sin^{-1}: [-1,1] \\to \\left[-\\dfrac{\\pi}{2}, \\dfrac{\\pi}{2}\\right] \\quad \\cos^{-1}: [-1,1] \\to [0, \\pi] \\quad \\tan^{-1}: \\mathbb{R} \\to \\left(-\\dfrac{\\pi}{2}, \\dfrac{\\pi}{2}\\right)$", note: "$\\sin^{-1}x$ is an angle, not $\\dfrac{1}{\\sin x}$" }
       ]
     },
     {
