@@ -706,3 +706,14 @@ i.ar{font-style:normal;font-family:"Cairo","Segoe UI",Tahoma,sans-serif}
   .topic-row{grid-template-columns:34px 1fr 18px;gap:10px;padding:13px 13px}
   .tr-meta{display:none}
 }
+
+/* ---------- identities live on the formulas page ---------- */
+.formula-ref{margin:14px 0 0;padding:12px 15px;border-left:4px solid var(--gold);background:#fdf8ec;border-radius:12px;font-size:14px;color:#4a4132}
+.formula-ref a{color:var(--teal-deep);font-weight:700}
+.fmore{margin:26px 0 6px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--shadow);overflow:hidden}
+.fmore>summary{cursor:pointer;padding:16px 20px;font-weight:700;font-size:15.5px;color:var(--teal-deep);list-style:none}
+.fmore>summary::-webkit-details-marker{display:none}
+.fmore>summary:before{content:"+";display:inline-block;width:20px;font-weight:800}
+.fmore[open]>summary:before{content:"\2013"}
+.fmore>summary:hover{background:var(--teal-soft)}
+.fmore>.blocks{padding:4px 20px 20px}

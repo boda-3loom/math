@@ -571,6 +571,12 @@
       "<p>" + fmt(t.intro) + "</p>";
     main.appendChild(head);
 
+    if (t.formulaRef) {
+      var fr = el("p", "formula-ref");
+      fr.innerHTML = 'The trigonometric identities this topic uses are collected on the <a href="#/formulas/trigonometry">formulas page</a>.';
+      main.appendChild(fr);
+    }
+
     var qs = topicQuestions(t);
     var pw = el("section", "ch-prog");
     var prog = progressBlock(statsOf(qs));
@@ -1238,8 +1244,15 @@
     else if (parts[0] === "mistakes") { pageMistakes(); active = "mistakes"; }
     else if (parts[0] === "wrong") { pageWrong(); active = "wrong"; }
     else if (parts[0] === "formulas") {
-      if (window.renderFormulaPage) window.renderFormulaPage(main, { el: el, fmt: fmt, appendNavGrid: appendNavGrid });
+      if (window.renderFormulaPage) window.renderFormulaPage(main, { el: el, fmt: fmt, appendNavGrid: appendNavGrid, renderBlocks: renderBlocks, chapterById: chapterById, stripNum: stripNum, buildQuiz: buildQuiz, topicQuestions: topicQuestions });
       active = "formulas";
+      if (parts[1]) {
+        var gid = "fgroup-" + parts[1];
+        window.setTimeout(function () {
+          var target = document.getElementById(gid);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 80);
+      }
     }
     else if (parts[0] === "videos") {
       if (window.renderVideoPage) window.renderVideoPage(main, { el: el, fmt: fmt });

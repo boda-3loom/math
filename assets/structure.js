@@ -4,16 +4,17 @@
    parts:  {ch:"ch5", from:3, to:12}  a run of blocks from a chapter file
            {blocks:[ ... ]}           content written for this topic
    quiz:   {ch:"ch5", qs:[3,4,5]}     question indices from quizzes.js
-   Topics that are not lines on his list (limits, the trigonometric identities,
-   the second derivative, the ellipse and the hyperbola) sit inside the section
-   that needs them.                                                          */
+   Topics that are not lines on his list sit inside the section that needs them
+   (limits and the second derivative in differentiation, the ellipse and the
+   hyperbola in geometry). The trigonometric identities are not a topic: they
+   live on the formulas page, and trigReference says which blocks go there.  */
 window.STRUCTURE = {
   "sections": [
     {
       "id": "diff",
       "en": "Differentiation",
       "ar": "التفاضل",
-      "lede": "Limits, the derivative and every rule for finding it, the trigonometry the rules need, and L'Hôpital.",
+      "lede": "Limits, the derivative and every rule for finding it, and L'Hôpital. The trigonometric identities the rules use are on the formulas page.",
       "topics": [
         {
           "id": "x-limits",
@@ -73,40 +74,6 @@ window.STRUCTURE = {
                 5,
                 9,
                 11
-              ]
-            }
-          ]
-        },
-        {
-          "id": "x-trig",
-          "en": "Trigonometric identities",
-          "ar": "المتطابقات المثلثية",
-          "intro": "The identities, the sum and difference formulas, the double and half angle forms, product to sum, the inverse functions and the standard angles. Every differentiation and integration question uses them.",
-          "videoCh": "ch12",
-          "parts": [
-            {
-              "ch": "ch12",
-              "from": 0,
-              "to": 46
-            },
-            {
-              "ch": "ch12",
-              "from": 59,
-              "to": 65
-            }
-          ],
-          "quiz": [
-            {
-              "ch": "ch12",
-              "qs": [
-                0,
-                1,
-                2,
-                3,
-                4,
-                5,
-                14,
-                15
               ]
             }
           ]
@@ -174,7 +141,8 @@ window.STRUCTURE = {
                 14
               ]
             }
-          ]
+          ],
+          "formulaRef": true
         },
         {
           "id": "diff-invtrig",
@@ -202,7 +170,8 @@ window.STRUCTURE = {
                 10
               ]
             }
-          ]
+          ],
+          "formulaRef": true
         },
         {
           "id": "diff-explog",
@@ -461,7 +430,8 @@ window.STRUCTURE = {
                 13
               ]
             }
-          ]
+          ],
+          "formulaRef": true
         },
         {
           "id": "int-powers",
@@ -499,7 +469,8 @@ window.STRUCTURE = {
                 9
               ]
             }
-          ]
+          ],
+          "formulaRef": true
         },
         {
           "id": "int-longdiv",
@@ -626,7 +597,8 @@ window.STRUCTURE = {
                 21
               ]
             }
-          ]
+          ],
+          "formulaRef": true
         },
         {
           "id": "int-trigsub2",
@@ -911,5 +883,31 @@ window.STRUCTURE = {
     "ch10": "geo",
     "ch11": "geo",
     "ch12": "diff"
+  },
+  "trigReference": {
+  "ch": "ch12",
+  "ranges": [
+    [
+      0,
+      46
+    ],
+    [
+      59,
+      65
+    ]
+  ],
+  "quiz": {
+    "ch": "ch12",
+    "qs": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      14,
+      15
+    ]
   }
+}
 };

@@ -74,11 +74,13 @@
         { n: "The six functions", v: "$\\tan x = \\dfrac{\\sin x}{\\cos x} \\quad \\cot x = \\dfrac{\\cos x}{\\sin x} \\quad \\csc x = \\dfrac{1}{\\sin x} \\quad \\sec x = \\dfrac{1}{\\cos x}$" },
         { n: "Odd and even", v: "$\\sin(-x) = -\\sin x \\quad \\tan(-x) = -\\tan x \\quad \\cos(-x) = \\cos x$" },
         { n: "Double angle", v: "$\\sin 2x = 2\\sin x\\cos x$", note: "and $\\cos 2x = \\cos^{2}x - \\sin^{2}x = 1 - 2\\sin^{2}x = 2\\cos^{2}x - 1$" },
+        { n: "Double angle for the tangent", v: "$\\tan 2x = \\dfrac{2\\tan x}{1 - \\tan^{2}x}$", note: "and $\\tan^{2}x = \\dfrac{1 - \\cos 2x}{1 + \\cos 2x}$" },
         { n: "Half angle", v: "$\\sin^{2}x = \\dfrac{1 - \\cos 2x}{2} \\qquad \\cos^{2}x = \\dfrac{1 + \\cos 2x}{2}$" },
         { n: "Sum and difference", v: "$\\sin(A \\pm B) = \\sin A\\cos B \\pm \\cos A\\sin B \\qquad \\cos(A \\pm B) = \\cos A\\cos B \\mp \\sin A\\sin B$" },
         { n: "Tangent of a sum", v: "$\\tan(A \\pm B) = \\dfrac{\\tan A \\pm \\tan B}{1 \\mp \\tan A\\tan B}$" },
         { n: "Products to sums", v: "$\\sin A\\cos B = \\dfrac{1}{2}\\left[\\sin(A + B) + \\sin(A - B)\\right]$", note: "and $\\cos A\\cos B = \\dfrac{1}{2}\\left[\\cos(A + B) + \\cos(A - B)\\right]$, $\\sin A\\sin B = \\dfrac{1}{2}\\left[\\cos(A - B) - \\cos(A + B)\\right]$" },
         { n: "The tangent half-angle substitution", v: "$t = \\tan\\dfrac{x}{2} \\Rightarrow \\sin x = \\dfrac{2t}{1 + t^{2}}, \\; \\cos x = \\dfrac{1 - t^{2}}{1 + t^{2}}$" },
+        { n: "The standard angles", v: "at $0^\\circ, 30^\\circ, 45^\\circ, 60^\\circ, 90^\\circ$: $\\sin$ gives $0, \\dfrac{1}{2}, \\dfrac{\\sqrt{2}}{2}, \\dfrac{\\sqrt{3}}{2}, 1$, and $\\cos$ gives the same list backwards", note: "$\\tan$ gives $0, \\dfrac{1}{\\sqrt{3}}, 1, \\sqrt{3}$, and is undefined at $90^\\circ$." },
         { n: "Inverse trigonometric functions", v: "$\\sin^{-1}: [-1,1] \\to \\left[-\\dfrac{\\pi}{2}, \\dfrac{\\pi}{2}\\right] \\quad \\cos^{-1}: [-1,1] \\to [0, \\pi] \\quad \\tan^{-1}: \\mathbb{R} \\to \\left(-\\dfrac{\\pi}{2}, \\dfrac{\\pi}{2}\\right)$", note: "$\\sin^{-1}x$ is an angle, not $\\dfrac{1}{\\sin x}$" }
       ]
     },
@@ -142,7 +144,9 @@
 
     var body = el("section", "ch-body");
     GROUPS.forEach(function (g) {
-      body.appendChild(el("div", "fgroup-h", fmt(g.h)));
+      var gh = el("div", "fgroup-h", fmt(g.h));
+      gh.id = "fgroup-" + String(g.h).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      body.appendChild(gh);
       var grid = el("div", "fgrid");
       g.items.forEach(function (it) {
         var card = el("div", "fitem");
@@ -153,6 +157,25 @@
       });
       body.appendChild(grid);
     });
+    var TR = window.STRUCTURE && window.STRUCTURE.trigReference;
+    if (TR && api.renderBlocks && api.chapterById) {
+      var ch = api.chapterById(TR.ch);
+      if (ch) {
+        var tblocks = [];
+        TR.ranges.forEach(function (r) { tblocks = tblocks.concat(ch.blocks.slice(r[0], r[1] + 1)); });
+        var det = el("details", "fmore");
+        det.id = "fgroup-trigonometry-in-full";
+        det.appendChild(el("summary", null, "The trigonometry in full: the identities, where each one comes from, and worked examples"));
+        det.appendChild(api.renderBlocks(tblocks.map(api.stripNum || function (b) { return b; })));
+        body.appendChild(det);
+      }
+    }
+    if (TR && TR.quiz && api.buildQuiz && api.topicQuestions) {
+      var tq = api.topicQuestions({ quiz: [TR.quiz] });
+      if (tq.length) body.appendChild(api.buildQuiz(tq, "Questions on the trigonometric identities", {
+        note: "Choose one answer; the correction appears immediately with the reason. Your answers are saved on this device."
+      }));
+    }
     main.appendChild(body);
     if (api.appendNavGrid) api.appendNavGrid("formulas");
   };
