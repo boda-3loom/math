@@ -82,6 +82,19 @@ window.CONTENT.chapters.push({
         "$= \\lim\\limits_{x \\to 0}\\dfrac{5\\sec^2 5x}{8\\cos 8x} = \\dfrac{5 \\cdot 1}{8 \\cdot 1} = \\dfrac{5}{8}$."
       ]
     },
+    {
+      t: "ex",
+      title: "Example 4.4 (from his sheet, with one correction)",
+      lines: [
+        "$\\lim\\limits_{x \\to 0}\\dfrac{\\sqrt{1 + \\sin x} - \\sqrt{1 - \\sin x}}{x}$",
+        "Substitution gives $\\dfrac{0}{0}$. Differentiate top and bottom:",
+        "The top: $\\dfrac{\\cos x}{2\\sqrt{1 + \\sin x}} - \\dfrac{-\\cos x}{2\\sqrt{1 - \\sin x}}$, which at $x = 0$ is $\\dfrac{1}{2} + \\dfrac{1}{2} = 1$.",
+        "The bottom: $1$.",
+        "So the limit is $\\dfrac{1}{1} = 1$.",
+        "The same answer comes from rationalising: multiply top and bottom by $\\sqrt{1 + \\sin x} + \\sqrt{1 - \\sin x}$, and the top becomes $2\\sin x$, so the fraction is $\\dfrac{2\\sin x}{x\\left(\\sqrt{1 + \\sin x} + \\sqrt{1 - \\sin x}\\right)} \\to \\dfrac{2 \\cdot 1}{1 \\cdot 2} = 1$.",
+        "His printed sheet gives $2$ for this one. The working above is the check: the answer is $1$."
+      ]
+    },
     { t: "h", x: "5) Applying the rule twice" },
     {
       t: "p",
@@ -89,7 +102,7 @@ window.CONTENT.chapters.push({
     },
     {
       t: "ex",
-      title: "Example 4.4 (from his sheet)",
+      title: "Example 4.5 (from his sheet)",
       lines: [
         "$\\lim\\limits_{x \\to 0}\\dfrac{1 - \\cos 4x}{1 - \\cos 8x}$",
         "First application: $\\lim\\limits_{x \\to 0}\\dfrac{4\\sin 4x}{8\\sin 8x}$, still $\\dfrac{0}{0}$.",
@@ -98,7 +111,7 @@ window.CONTENT.chapters.push({
     },
     {
       t: "ex",
-      title: "Example 4.5 (from his sheet)",
+      title: "Example 4.6 (from his sheet)",
       lines: [
         "$\\lim\\limits_{x \\to 0}\\dfrac{x - \\tan x}{x - \\sin x}$",
         "First application: $\\lim\\limits_{x \\to 0}\\dfrac{1 - \\sec^2 x}{1 - \\cos x}$, still $\\dfrac{0}{0}$.",
@@ -108,7 +121,7 @@ window.CONTENT.chapters.push({
     },
     {
       t: "ex",
-      title: "Example 4.6 (from his sheet)",
+      title: "Example 4.7 (from his sheet)",
       lines: [
         "$\\lim\\limits_{x \\to 0}\\dfrac{e^x - e^{-x} - 2x}{x - \\sin x}$",
         "First: $\\dfrac{e^x + e^{-x} - 2}{1 - \\cos x}$, still $\\dfrac{0}{0}$.",
@@ -131,7 +144,7 @@ window.CONTENT.chapters.push({
     },
     {
       t: "ex",
-      title: "Example 4.7 (from his sheet)",
+      title: "Example 4.8 (from his sheet)",
       lines: [
         "$\\lim\\limits_{x \\to 0}\\left(\\dfrac{1}{\\sin x} - \\dfrac{1}{x}\\right)$ is of the form $\\infty - \\infty$.",
         "One fraction: $\\dfrac{x - \\sin x}{x\\sin x}$, which is $\\dfrac{0}{0}$.",
@@ -146,7 +159,7 @@ window.CONTENT.chapters.push({
     },
     {
       t: "ex",
-      title: "Example 4.8 (from his sheet)",
+      title: "Example 4.9 (from his sheet)",
       lines: [
         "$\\lim\\limits_{x \\to 0^{+}} x\\ln x$ is $0\\cdot\\infty$.",
         "Move $x$ downstairs: $\\lim\\limits_{x \\to 0^{+}}\\dfrac{\\ln x}{1/x}$, which is $\\dfrac{-\\infty}{\\infty}$.",
@@ -155,7 +168,7 @@ window.CONTENT.chapters.push({
     },
     {
       t: "ex",
-      title: "Example 4.9 (from his sheet)",
+      title: "Example 4.10 (from his sheet)",
       lines: [
         "$\\lim\\limits_{x \\to \\frac{\\pi}{2}}\\left(x - \\dfrac{\\pi}{2}\\right)\\tan x$ is $0\\cdot\\infty$.",
         "Write $\\tan x = \\dfrac{1}{\\cot x}$: $\\lim\\limits_{x \\to \\frac{\\pi}{2}}\\dfrac{x - \\dfrac{\\pi}{2}}{\\cot x}$, which is $\\dfrac{0}{0}$.",
@@ -177,7 +190,7 @@ window.CONTENT.chapters.push({
     },
     {
       t: "ex",
-      title: "Example 4.10 (from his sheet)",
+      title: "Example 4.11 (from his sheet)",
       lines: [
         "$\\lim\\limits_{x \\to 0}\\ln\\left(\\dfrac{1 + x}{1 - x}\\right)^{\\frac{1}{x}}$ is of the form $1^{\\infty}$.",
         "Bring the exponent down: $\\lim\\limits_{x \\to 0}\\dfrac{1}{x}\\ln\\left(\\dfrac{1 + x}{1 - x}\\right) = \\lim\\limits_{x \\to 0}\\dfrac{\\ln(1 + x) - \\ln(1 - x)}{x}$, which is $\\dfrac{0}{0}$.",
@@ -187,10 +200,10 @@ window.CONTENT.chapters.push({
     },
     {
       t: "ex",
-      title: "Example 4.11 (a 0^0 form)",
+      title: "Example 4.12 (a 0^0 form)",
       lines: [
         "$\\lim\\limits_{x \\to 0^{+}} x^x$ is $0^{0}$.",
-        "Let $y = x^x$, then $\\ln y = x\\ln x \\to 0$ by Example 4.8.",
+        "Let $y = x^x$, then $\\ln y = x\\ln x \\to 0$ by Example 4.9.",
         "So $y \\to e^{0} = 1$."
       ]
     },
