@@ -319,10 +319,11 @@
     { nav: "ch11", href: "#/ch/ch11", name: "Chapter 11", desc: "Parabola, ellipse and conics" },
     { nav: "ch12", href: "#/ch/ch12", name: "Chapter 12", desc: "Trigonometry" },
     { nav: "formulas", href: "#/formulas", name: "Formulas and constants", desc: "Every rule on one page" },
+    { nav: "videos", href: "#/videos", name: "Videos", desc: "His video guide, chapter by chapter" },
     { nav: "capsule", href: "#/capsule", name: "Numbers and formulas", desc: "Constants and conversions" },
     { nav: "mistakes", href: "#/mistakes", name: "Mistakes bank", desc: "Common exam mistakes" },
     { nav: "wrong", href: "#/wrong", name: "My wrong answers", desc: "Review what you missed" },
-    { nav: "finalqs", href: "#/finalqs", name: "Exam papers", desc: "Model A, Model B and the final paper" },
+    { nav: "finalqs", href: "#/finalqs", name: "Exam papers", desc: "Model B1 solved, more papers to come" },
     { nav: "exam", href: "#/exam", name: "Full exam", desc: EXAM.length + " questions · 120 minutes", exam: true }
   ];
   function navGrid(active) {
@@ -435,6 +436,10 @@
     t0.href = "#/formulas";
     t0.innerHTML = '<span class="kicker">The rule book</span><h3>Formulas and constants</h3><p>Every rule of the course on one page: derivatives, integrals, trigonometric identities, the conics, and the algebra of roots.</p><span class="card-foot"><span>All the rules</span><span class="go">Open →</span></span>';
     tools.appendChild(t0);
+    var tv = el("a", "card gold");
+    tv.href = "#/videos";
+    tv.innerHTML = '<span class="kicker">Explanation videos</span><h3>Videos</h3><p>His own video guide for the course, kept in his order and his labels, with every video also on the chapter page it belongs to.</p><span class="card-foot"><span>24 videos</span><span class="go">Open →</span></span>';
+    tools.appendChild(tv);
     var t1 = el("a", "card gold");
     t1.href = "#/capsule";
     t1.innerHTML = '<span class="kicker">Quick review</span><h3>Numbers and formulas capsule</h3><p>Every constant and formula that repeats in the problems, on one page.</p><span class="card-foot"><span>Constants + formulas</span><span class="go">Open →</span></span>';
@@ -451,7 +456,7 @@
     var t4 = el("a", "card gold");
     t4.href = "#/finalqs";
     var nFq = fqTotalCount().total;
-    t4.innerHTML = '<span class="kicker">His own papers</span><h3>Exam papers</h3><p>' + nFq + ' questions from the two midterm models and the final paper, all on one page. Every question marks itself the moment you answer it, and shows the right answer when you miss it.</p><span class="card-foot"><span>' + nFq + ' questions</span><span class="go">Open →</span></span>';
+    t4.innerHTML = '<span class="kicker">His own papers</span><h3>Exam papers</h3><p>' + nFq + ' questions from Model B1, the midterm paper, all on one page. Every question marks itself the moment you answer it, and shows the right answer when you miss it.</p><span class="card-foot"><span>' + nFq + ' questions</span><span class="go">Open →</span></span>';
     tools.appendChild(t4);
     frag.appendChild(tools);
 
@@ -479,6 +484,11 @@
     var body = el("section", "ch-body");
     body.appendChild(renderBlocks(ch.blocks));
     main.appendChild(body);
+
+    if (window.renderChapterVideos) {
+      var vids = window.renderChapterVideos(ch.id, { el: el, fmt: fmt });
+      if (vids) main.appendChild(vids);
+    }
 
     var qs = QZ[ch.id] || [];
     if (qs.length) {
@@ -1113,6 +1123,10 @@
       if (window.renderFormulaPage) window.renderFormulaPage(main, { el: el, fmt: fmt, appendNavGrid: appendNavGrid });
       active = "formulas";
     }
+    else if (parts[0] === "videos") {
+      if (window.renderVideoPage) window.renderVideoPage(main, { el: el, fmt: fmt });
+      active = "videos";
+    }
     else if (parts[0] === "finalqs") { pageFinalQs(); active = "finalqs"; }
     else if (parts[0] === "exam") { pageExam(); active = "exam"; }
     else if (/^q\d+$/.test(parts[0])) {
@@ -1131,7 +1145,7 @@
     document.title = (C.meta && C.meta.title ? C.meta.title + " — " : "") +
       (parts[0] === "ch" ? (function () {
         var t = ""; C.chapters.forEach(function (c) { if (c.id === parts[1]) t = c.title; }); return t;
-      })() : parts[0] === "exam" ? "The full exam" : parts[0] === "capsule" ? "Numbers capsule" : parts[0] === "mistakes" ? "Mistakes bank" : parts[0] === "wrong" ? "My wrong answers" : parts[0] === "formulas" ? "Formulas and constants" : parts[0] === "finalqs" ? "Final exam questions" : "Home");
+      })() : parts[0] === "exam" ? "The full exam" : parts[0] === "capsule" ? "Numbers capsule" : parts[0] === "mistakes" ? "Mistakes bank" : parts[0] === "wrong" ? "My wrong answers" : parts[0] === "formulas" ? "Formulas and constants" : parts[0] === "finalqs" ? "Final exam questions" : parts[0] === "videos" ? "Videos" : "Home");
   }
 
   document.getElementById("menuBtn").addEventListener("click", function () {

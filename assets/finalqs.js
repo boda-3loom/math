@@ -1,7 +1,7 @@
 window.FINALQS = {
   meta: {
     title: "Exam papers",
-    ar: "أسئلة امتحانات الكورس نفسها: موديل B1 و موديل A كاملين، كل سؤال بيتصحح أول ما تجاوبه ويوريك الإجابة الصح والتفسير لو غلط.",
+    ar: "أسئلة امتحانات الكورس نفسها: موديل B1 كامل، كل سؤال بيتصحح أول ما تجاوبه ويوريك الإجابة الصح والتفسير لو غلط. موديل A وورقة الفاينل لسه بيتضافوا.",
     lede: "The multiple choice papers of the course, question for question, with every answer worked out and explained. Answer any question and it marks itself at once: green if you are right, red if you are wrong, and the reasoning appears underneath either way."
   },
   parts: [
