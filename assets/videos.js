@@ -272,7 +272,7 @@ window.CHAPTER_VIDEOS = {
   window.renderVideoPage = function (main, helpers) {
     var head = document.createElement("section");
     head.className = "ch-head";
-    head.innerHTML = '<span class="kicker">From him</span><h1>Videos</h1>' +
+    head.innerHTML = '<span class="kicker">From him</span><h1 dir="auto">videos — فيديوهات شرح لمنهج الرياضة كامل</h1>' +
       '<p>' + (window.VIDEOS.meta.lede || "") + "</p>" +
       '<p class="ar-inline" dir="rtl" lang="ar">' + (window.VIDEOS.meta.ar || "") + "</p>";
     main.appendChild(head);
