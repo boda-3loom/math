@@ -410,6 +410,36 @@ window.QUIZZES = {
       o: ["$\\dfrac{\\pi}{2}$", "$\\dfrac{\\pi}{8}$", "$1$", "$\\dfrac{\\pi}{4}$"],
       a: 3,
       e: "Put $x = \\sin\\theta$ and change the limits with it: $x = 0$ gives $\\theta = 0$ and $x = 1$ gives $\\theta = \\dfrac{\\pi}{2}$, so the integral is $\\displaystyle\\int_{0}^{\\pi/2}\\cos^{2}\\theta\\,d\\theta = \\dfrac{\\pi}{4}$. It is the area of a quarter of the unit circle."
+    },
+    {
+      q: "$\\displaystyle\\int \\dfrac{x^{2} + 3x + 5}{x + 1}\\,dx$ equals:",
+      o: ["$\\dfrac{x^{2}}{2} + 2x + 3\\ln|x + 1| + C$", "$\\dfrac{x^{2}}{2} + 3x + 5\\ln|x + 1| + C$", "$x + 2 + \\dfrac{3}{x + 1} + C$", "$3\\ln|x + 1| + C$"],
+      a: 0,
+      e: "The top has degree 2 and the bottom degree 1, so divide first: $x^{2} + 3x + 5 = (x + 1)(x + 2) + 3$, which gives $x + 2 + \\dfrac{3}{x + 1}$. Integrating that gives $\\dfrac{x^{2}}{2} + 2x + 3\\ln|x + 1| + C$. The third option is the fraction after dividing, not its integral."
+    },
+    {
+      q: "$\\displaystyle\\int \\dfrac{x^{3} + x^{2} + 1}{x^{2} + 1}\\,dx$ equals:",
+      o: ["$\\dfrac{x^{2}}{2} + x + \\dfrac{1}{2}\\ln(x^{2} + 1) + C$", "$\\dfrac{x^{2}}{2} + x - \\ln(x^{2} + 1) + C$", "$\\dfrac{x^{2}}{2} + x - \\dfrac{1}{2}\\ln(x^{2} + 1) + C$", "$\\dfrac{x^{3}}{3} + \\dfrac{x^{2}}{2} + \\ln(x^{2} + 1) + C$"],
+      a: 2,
+      e: "Divide first: $x^{3} + x^{2} + 1 = (x^{2} + 1)(x + 1) - x$, so the integrand is $x + 1 - \\dfrac{x}{x^{2} + 1}$. The last term integrates to $-\\dfrac{1}{2}\\ln(x^{2} + 1)$, because $u = x^{2} + 1$ gives $du = 2x\\,dx$."
+    },
+    {
+      q: "$\\displaystyle\\int \\dfrac{x^{2}}{\\sqrt{9 - x^{2}}}\\,dx$ equals:",
+      o: ["$\\dfrac{9}{2}\\sin^{-1}\\dfrac{x}{3} + \\dfrac{x}{2}\\sqrt{9 - x^{2}} + C$", "$\\dfrac{9}{2}\\sin^{-1}\\dfrac{x}{3} - \\dfrac{x}{2}\\sqrt{9 - x^{2}} + C$", "$\\sin^{-1}\\dfrac{x}{3} - x\\sqrt{9 - x^{2}} + C$", "$\\dfrac{x}{2}\\sqrt{9 - x^{2}} + C$"],
+      a: 1,
+      e: "Put $x = 3\\sin\\theta$: the integral becomes $9\\int\\sin^{2}\\theta\\,d\\theta = \\dfrac{9}{2}(\\theta - \\sin\\theta\\cos\\theta) + C$, and with $\\sin\\theta = \\dfrac{x}{3}$ and $\\cos\\theta = \\dfrac{\\sqrt{9 - x^{2}}}{3}$ that is $\\dfrac{9}{2}\\sin^{-1}\\dfrac{x}{3} - \\dfrac{x}{2}\\sqrt{9 - x^{2}} + C$."
+    },
+    {
+      q: "$\\displaystyle\\int \\sqrt{4 - x^{2}}\\,dx$ equals:",
+      o: ["$2\\sin^{-1}\\dfrac{x}{2} + C$", "$\\dfrac{x}{2}\\sqrt{4 - x^{2}} - 2\\sin^{-1}\\dfrac{x}{2} + C$", "$x\\sqrt{4 - x^{2}} + 2\\sin^{-1}\\dfrac{x}{2} + C$", "$\\dfrac{x}{2}\\sqrt{4 - x^{2}} + 2\\sin^{-1}\\dfrac{x}{2} + C$"],
+      a: 3,
+      e: "With $x = 2\\sin\\theta$ the integral becomes $4\\int\\cos^{2}\\theta\\,d\\theta = 2\\theta + \\sin 2\\theta + C = 2\\sin^{-1}\\dfrac{x}{2} + \\dfrac{x}{2}\\sqrt{4 - x^{2}} + C$, since $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$."
+    },
+    {
+      q: "$\\displaystyle\\int \\dfrac{dx}{\\sqrt{x^{2} + 2x + 5}}$ equals:",
+      o: ["$\\ln\\left|x + 1 + \\sqrt{x^{2} + 2x + 5}\\right| + C$", "$\\ln\\left|x + \\sqrt{x^{2} + 2x + 5}\\right| + C$", "$\\dfrac{1}{2}\\ln\\left|x + 1 + \\sqrt{x^{2} + 2x + 5}\\right| + C$", "$\\tan^{-1}\\dfrac{x + 1}{2} + C$"],
+      a: 0,
+      e: "Complete the square first: $x^{2} + 2x + 5 = (x + 1)^{2} + 4$, so put $u = x + 1$ and the integral is the standard form $\\ln\\left|u + \\sqrt{u^{2} + 4}\\right|$. The arctangent appears only when there is no root."
     }
   ],
   ch6: [

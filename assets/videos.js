@@ -251,7 +251,7 @@ window.CHAPTER_VIDEOS = {
     var head = document.createElement("div");
     head.className = "videos-head";
     var n = conf.ids.length;
-    head.innerHTML = '<h2>Videos for this chapter</h2><span class="vcount">' +
+    head.innerHTML = '<h2>Videos for this topic</h2><span class="vcount">' +
       n + (n === 1 ? " video" : " videos") + " · opens in a new tab</span>";
     sec.appendChild(head);
     if (conf.note) {

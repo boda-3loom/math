@@ -5,6 +5,69 @@
   var EXAM = window.EXAM || [];
   var main = document.getElementById("main");
 
+  /* ---------- the four sections and their topics ---------- */
+  var ST = window.STRUCTURE || { sections: [], extra: null, chapterSection: {} };
+  var SECTION_LIST = ST.sections.slice();
+  if (ST.extra) SECTION_LIST = SECTION_LIST.concat([ST.extra]);
+  var ALL_TOPICS = [], TOPIC_BY_ID = {}, SECTION_BY_ID = {}, CH_SECTION = ST.chapterSection || {};
+  SECTION_LIST.forEach(function (s) {
+    SECTION_BY_ID[s.id] = s;
+    s.topics.forEach(function (t) { t.sectionId = s.id; ALL_TOPICS.push(t); TOPIC_BY_ID[t.id] = t; });
+  });
+  function chapterById(id) {
+    var out = null;
+    C.chapters.forEach(function (c) { if (c.id === id) out = c; });
+    return out;
+  }
+  function stripNum(b) {
+    if (b.t !== "h") return b;
+    var c = {}; for (var k in b) c[k] = b[k];
+    c.x = String(b.x).replace(/^\d+\)\s*/, "");
+    return c;
+  }
+  function topicBlocks(t) {
+    var out = [];
+    (t.parts || []).forEach(function (p) {
+      if (p.ch) {
+        var ch = chapterById(p.ch);
+        if (ch) out = out.concat(ch.blocks.slice(p.from, p.to + 1));
+      } else if (p.t) out.push(p);
+    });
+    return out.map(stripNum);
+  }
+  function topicQuestions(t) {
+    var out = [];
+    (t.quiz || []).forEach(function (p) {
+      (QZ[p.ch] || []).forEach(function (q, i) {
+        if (p.qs.indexOf(i) >= 0) {
+          var c = {}; for (var k in q) c[k] = q[k];
+          c._ch = p.ch; c._i = i; out.push(c);
+        }
+      });
+    });
+    return out;
+  }
+  function qGet(q) { return q._ch ? (quizAnswers[q._ch] || {})[q._i] : undefined; }
+  function qSet(q, v) {
+    if (!q._ch) return;
+    quizAnswers[q._ch] = quizAnswers[q._ch] || {};
+    quizAnswers[q._ch][q._i] = v;
+    saveQuizAnswers(quizAnswers);
+  }
+  function qClear(q) { if (q._ch && quizAnswers[q._ch]) delete quizAnswers[q._ch][q._i]; }
+  function qn(n) { return n + (n === 1 ? " question" : " questions"); }
+  function statsOf(qs) {
+    var answered = 0, correct = 0;
+    qs.forEach(function (q) { var v = qGet(q); if (v != null) { answered++; if (v === q.a) correct++; } });
+    return { total: qs.length, answered: answered, correct: correct };
+  }
+  function topicStats(t) { return statsOf(topicQuestions(t)); }
+  function sectionStats(sec) {
+    var all = [];
+    sec.topics.forEach(function (t) { all = all.concat(topicQuestions(t)); });
+    return statsOf(all);
+  }
+
   /* ---------- helpers ---------- */
   function el(tag, cls, html) {
     var n = document.createElement(tag);
@@ -96,16 +159,6 @@
   }
   var quizAnswers = loadQuizAnswers();
 
-  function chapterStats(id) {
-    var qs = QZ[id] || [];
-    var a = quizAnswers[id] || {};
-    var answered = 0, correct = 0;
-    qs.forEach(function (q, i) {
-      if (a[i] != null) { answered++; if (a[i] === q.a) correct++; }
-    });
-    return { total: qs.length, answered: answered, correct: correct };
-  }
-
   function progressBlock(stats, compact) {
     var wrap = el("div", "prog" + (compact ? " prog-sm" : ""));
     var top = el("div", "prog-top");
@@ -132,10 +185,11 @@
 
   function wrongList() {
     var out = [];
-    C.chapters.forEach(function (ch) {
-      var a = quizAnswers[ch.id] || {};
-      (QZ[ch.id] || []).forEach(function (q, i) {
-        if (a[i] != null && a[i] !== q.a) out.push({ src: ch.num + " · " + ch.title, q: q, given: a[i] });
+    ALL_TOPICS.forEach(function (t) {
+      var sec = SECTION_BY_ID[t.sectionId];
+      topicQuestions(t).forEach(function (q) {
+        var v = qGet(q);
+        if (v != null && v !== q.a) out.push({ src: (sec ? sec.en : "") + " · " + t.en, q: q, given: v });
       });
     });
     if (loadSubmitted()) {
@@ -206,12 +260,6 @@
   /* ---------- quiz widget ---------- */
   function buildQuiz(questions, title, opts) {
     opts = opts || {};
-    var chId = opts.chId || null;
-    var store = {};
-    if (chId) {
-      quizAnswers[chId] = quizAnswers[chId] || {};
-      store = quizAnswers[chId];
-    }
     var wrap = el("section", "quiz");
     var head = el("div", "quiz-head");
     head.appendChild(el("h3", null, fmt(title)));
@@ -220,8 +268,9 @@
     if (opts.note) wrap.appendChild(el("p", null, fmt(opts.note)));
 
     var answered = 0, correct = 0;
-    questions.forEach(function (q, i) {
-      if (store[i] != null) { answered++; if (store[i] === q.a) correct++; }
+    questions.forEach(function (q) {
+      var v = qGet(q);
+      if (v != null) { answered++; if (v === q.a) correct++; }
     });
     var foot = el("div", "quiz-foot");
     var pill = el("div", "score-pill", correct + " of " + questions.length + (answered === questions.length ? " — section done" : ""));
@@ -233,7 +282,7 @@
       item.appendChild(el("div", "qtxt", '<span class="qn">' + (qi + 1) + ".</span>" + fmt(q.q)));
       var optsBox = el("div", "opts");
       var exp = el("div", "exp");
-      var done = store[qi] != null;
+      var done = qGet(q) != null;
 
       function paint(chosen) {
         Array.prototype.forEach.call(optsBox.children, function (c, ci) {
@@ -255,8 +304,7 @@
           done = true;
           answered++;
           if (oi === q.a) correct++;
-          store[qi] = oi;
-          saveQuizAnswers(quizAnswers);
+          qSet(q, oi);
           paint(oi);
           pill.textContent = correct + " of " + questions.length + (answered === questions.length ? " — section done" : "");
           if (opts.onAnswer) opts.onAnswer();
@@ -265,15 +313,13 @@
       });
       item.appendChild(optsBox);
       item.appendChild(exp);
-      if (done) paint(store[qi]);
+      if (done) paint(qGet(q));
       wrap.appendChild(item);
     });
 
     reset.addEventListener("click", function () {
-      if (chId) {
-        quizAnswers[chId] = {};
-        saveQuizAnswers(quizAnswers);
-      }
+      questions.forEach(function (q) { qClear(q); });
+      saveQuizAnswers(quizAnswers);
       route();
     });
     foot.appendChild(pill);
@@ -305,20 +351,14 @@
     exam: '<circle cx="12" cy="13" r="8"/><path d="M12 8.8V13l3 1.9M9 2.8h6"/>',
     finalqs: '<path d="M6.4 3h8.2l4 4v13a1 1 0 0 1-1 1H6.4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14.6 3v4h4"/><path d="M8.8 13.7l2.1 2.1 4.1-4.4"/>'
   };
+  IC.diff = IC.ch2; IC.int = IC.ch5; IC.alg = IC.ch7; IC.geo = IC.ch9; IC.extra = IC.ch1;
   var NAV_ITEMS = [
     { nav: "home", href: "#/", name: "Home", desc: "Start here" },
-    { nav: "ch1", href: "#/ch/ch1", name: "Chapter 1", desc: "Limits" },
-    { nav: "ch2", href: "#/ch/ch2", name: "Chapter 2", desc: "Differentiation" },
-    { nav: "ch3", href: "#/ch/ch3", name: "Chapter 3", desc: "Parametric differentiation" },
-    { nav: "ch4", href: "#/ch/ch4", name: "Chapter 4", desc: "L'Hôpital's rule" },
-    { nav: "ch5", href: "#/ch/ch5", name: "Chapter 5", desc: "Methods of integration" },
-    { nav: "ch6", href: "#/ch/ch6", name: "Chapter 6", desc: "Definite integrals and areas" },
-    { nav: "ch7", href: "#/ch/ch7", name: "Chapter 7", desc: "Determinants and Cramer's rule" },
-    { nav: "ch8", href: "#/ch/ch8", name: "Chapter 8", desc: "Theory of equations and complex numbers" },
-    { nav: "ch9", href: "#/ch/ch9", name: "Chapter 9", desc: "Straight line and pair of lines" },
-    { nav: "ch10", href: "#/ch/ch10", name: "Chapter 10", desc: "The circle" },
-    { nav: "ch11", href: "#/ch/ch11", name: "Chapter 11", desc: "Parabola, ellipse and conics" },
-    { nav: "ch12", href: "#/ch/ch12", name: "Chapter 12", desc: "Trigonometry" },
+    { nav: "diff", href: "#/s/diff", name: "Differentiation", desc: "التفاضل · 7 topics" },
+    { nav: "int", href: "#/s/int", name: "Integration", desc: "التكامل · 10 topics" },
+    { nav: "alg", href: "#/s/alg", name: "Algebra", desc: "الجبر · 2 topics" },
+    { nav: "geo", href: "#/s/geo", name: "Geometry", desc: "الهندسة · 3 topics" },
+    { nav: "extra", href: "#/s/extra", name: "Extra material", desc: "Limits, identities, conics" },
     { nav: "formulas", href: "#/formulas", name: "Formulas and constants", desc: "Every rule on one page" },
     { nav: "videos", href: "#/videos", name: "Videos", desc: "His video guide, chapter by chapter" },
     { nav: "capsule", href: "#/capsule", name: "Numbers and formulas", desc: "Constants and conversions" },
@@ -356,12 +396,12 @@
     var frag = document.createDocumentFragment();
     var hero = el("section", "hero");
     hero.innerHTML =
-      '<span class="eyebrow">General Mathematics · the twelve chapters</span>' +
+      '<span class="eyebrow">General Mathematics · four sections</span>' +
       "<h1>Interactive final review</h1>" +
       '<p class="hero-ar" dir="rtl" lang="ar">كل ما يخص الرياضة العامة مع شرح مبسط وأسئلة تدريبية على كل جزء مع إجاباتها الدقيقة وتقييم لمستواك</p>' +
-      '<p class="lede">Full explanations built from the course lecture notes and the department chapters, with multiple choice questions after every section that mark themselves and explain the answer, and a full exam at the end that scores you and breaks the result down by chapter.</p>' +
+      '<p class="lede">The course split the way the syllabus splits it: Differentiation, Integration, Algebra and Geometry. Every topic has an explanation, worked examples, and questions that mark themselves and explain the answer, and the full exam at the end scores you and breaks the result down by section.</p>' +
       '<div class="hero-cta">' +
-      '<a class="btn btn-primary" href="#/ch/ch1">Start with chapter 1</a>' +
+      '<a class="btn btn-primary" href="#/s/diff">Start with Differentiation</a>' +
       '<a class="btn btn-ghost" href="#/exam">Try the full exam</a>' +
       "</div>";
     frag.appendChild(hero);
@@ -397,10 +437,10 @@
     var stats = el("section", "stats");
     var nQ = Object.keys(QZ).reduce(function (s, k) { return s + (QZ[k] || []).length; }, 0);
     [
-      ["12", "chapters in the course"],
-      [String(nQ), "questions across the chapters"],
-      [String(EXAM.length), "questions in the full exam"],
-      ["1", "formulas and constants page"]
+      ["4", "main sections"],
+      [String(ALL_TOPICS.length), "topics inside them"],
+      [String(nQ), "questions on the topics"],
+      [String(EXAM.length), "questions in the full exam"]
     ].forEach(function (s) {
       var d = el("div", "stat");
       d.appendChild(el("b", null, s[0]));
@@ -410,23 +450,43 @@
     frag.appendChild(stats);
 
     var sh = el("div", "sec-head");
-    sh.innerHTML = "<h2>The chapters</h2><p class=\"hint\">Each chapter: explanation, worked examples, then questions on it</p>";
+    sh.innerHTML = "<h2>The four sections</h2><p class=\"hint\">Each section opens its topics, and each topic opens its content and questions</p>";
     frag.appendChild(sh);
 
-    var cards = el("div", "cards");
-    C.chapters.forEach(function (ch) {
-      var n = (QZ[ch.id] || []).length;
-      var a = el("a", "card");
-      a.href = "#/ch/" + ch.id;
+    var cards = el("div", "sec-cards");
+    ST.sections.forEach(function (sec, si) {
+      var st = sectionStats(sec);
+      var nQn = sec.topics.reduce(function (n, t) { return n + topicStats(t).total; }, 0);
+      var a = el("a", "sec-card");
+      a.href = "#/s/" + sec.id;
       a.innerHTML =
-        '<span class="kicker">' + fmt(ch.num) + "</span>" +
-        "<h3>" + fmt(ch.title) + "</h3>" +
-        "<p>" + fmt(ch.summary) + "</p>" +
-        '<span class="card-foot"><span>' + n + ' questions</span><span class="go">Open the chapter →</span></span>';
-      a.appendChild(progressBlock(chapterStats(ch.id), true));
+        '<span class="sc-num">' + (si + 1) + "</span>" +
+        "<h3>" + esc(sec.en) + "</h3>" +
+        '<span class="sc-ar" dir="rtl" lang="ar">' + esc(sec.ar) + "</span>" +
+        '<p class="sc-lede">' + fmt(sec.lede) + "</p>" +
+        '<span class="card-foot"><span>' + sec.topics.length + " topics · " + qn(nQn) + '</span><span class="go">Open →</span></span>';
+      a.appendChild(progressBlock(st, true));
       cards.appendChild(a);
     });
     frag.appendChild(cards);
+
+    if (ST.extra) {
+      var shE = el("div", "sec-head");
+      shE.innerHTML = "<h2>" + esc(ST.extra.en) + " <span class=\"ar-mini\" dir=\"rtl\" lang=\"ar\">" + esc(ST.extra.ar) + "</span></h2><p class=\"hint\">Not on the course list, kept here so nothing is lost and nothing is in the way</p>";
+      frag.appendChild(shE);
+      var exWrap = el("div", "cards");
+      ST.extra.topics.forEach(function (t) {
+        var st = topicStats(t);
+        var a = el("a", "card");
+        a.href = "#/t/" + t.id;
+        a.innerHTML = '<span class="kicker">Extra</span><h3>' + esc(t.en) + "</h3>" +
+          '<span class="sc-ar" dir="rtl" lang="ar">' + esc(t.ar) + "</span>" +
+          "<p>" + fmt(t.intro) + "</p>" +
+          '<span class="card-foot"><span>' + qn(st.total) + '</span><span class="go">Open →</span></span>';
+        exWrap.appendChild(a);
+      });
+      frag.appendChild(exWrap);
+    }
 
     var sh2 = el("div", "sec-head");
     sh2.innerHTML = "<h2>Review tools</h2><p class=\"hint\">Before you sit the exam</p>";
@@ -439,7 +499,7 @@
     tools.appendChild(t0);
     var tv = el("a", "card gold");
     tv.href = "#/videos";
-    tv.innerHTML = '<span class="kicker">Explanation videos</span><h3>Videos</h3><p>His own video guide for the course, kept in his order and his labels, with every video also on the chapter page it belongs to.</p><span class="card-foot"><span>24 videos</span><span class="go">Open →</span></span>';
+    tv.innerHTML = '<span class="kicker">Explanation videos</span><h3>Videos</h3><p>His own video guide for the course, kept in his order and his labels, with every video also on the topic it belongs to.</p><span class="card-foot"><span>24 videos</span><span class="go">Open →</span></span>';
     tools.appendChild(tv);
     var t1 = el("a", "card gold");
     t1.href = "#/capsule";
@@ -452,7 +512,7 @@
     tools.appendChild(t2);
     var t3 = el("a", "card gold");
     t3.href = "#/exam";
-    t3.innerHTML = '<span class="kicker">Assessment</span><h3>The full exam</h3><p>' + EXAM.length + ' multiple choice questions on the whole course, marked for you with a score and an analysis of every chapter.</p><span class="card-foot"><span>' + EXAM.length + ' questions</span><span class="go">Start →</span></span>';
+    t3.innerHTML = '<span class="kicker">Assessment</span><h3>The full exam</h3><p>' + EXAM.length + ' multiple choice questions on the whole course, marked for you with a score and an analysis of every section.</p><span class="card-foot"><span>' + EXAM.length + ' questions</span><span class="go">Start →</span></span>';
     tools.appendChild(t3);
     var t4 = el("a", "card gold");
     t4.href = "#/finalqs";
@@ -464,65 +524,122 @@
     main.appendChild(frag);
   }
 
-  function pageChapter(id) {
-    var idx = -1;
-    C.chapters.forEach(function (c, i) { if (c.id === id) idx = i; });
-    if (idx < 0) { pageHome(); return; }
-    var ch = C.chapters[idx];
-
+  function pageSection(id) {
+    var sec = SECTION_BY_ID[id];
+    if (!sec) { pageHome(); return; }
+    var si = SECTION_LIST.indexOf(sec);
     var head = el("section", "ch-head");
     head.innerHTML =
-      '<span class="kicker">' + fmt(ch.num) + "</span>" +
-      "<h1>" + fmt(ch.title) + "</h1>" +
-      "<p>" + fmt(ch.summary) + "</p>";
+      '<span class="kicker">' + (sec.id === "extra" ? "Beyond the course list" : "Section " + (si + 1) + " of " + ST.sections.length) + "</span>" +
+      "<h1>" + esc(sec.en) + "</h1>" +
+      '<p class="sec-ar-head" dir="rtl" lang="ar">' + esc(sec.ar) + "</p>" +
+      "<p>" + fmt(sec.lede) + "</p>";
     main.appendChild(head);
 
-    var prog = progressBlock(chapterStats(ch.id));
-    var progWrap = el("section", "ch-prog");
-    progWrap.appendChild(prog);
-    main.appendChild(progWrap);
+    var pw = el("section", "ch-prog");
+    pw.appendChild(progressBlock(sectionStats(sec)));
+    main.appendChild(pw);
 
-    var body = el("section", "ch-body");
-    body.appendChild(renderBlocks(ch.blocks));
-    main.appendChild(body);
-
-    if (window.renderChapterVideos) {
-      var vids = window.renderChapterVideos(ch.id, { el: el, fmt: fmt });
-      if (vids) main.appendChild(vids);
-    }
-
-    var qs = QZ[ch.id] || [];
-    if (qs.length) {
-      main.appendChild(buildQuiz(qs, "Questions on " + ch.title, {
-        chId: ch.id,
-        note: "Choose one answer; the correction appears immediately with the reason. Your answers are saved on this device.",
-        onAnswer: function () { prog.update(chapterStats(ch.id)); }
-      }));
-    }
+    var list = el("section", "topic-list");
+    sec.topics.forEach(function (t, ti) {
+      var st = topicStats(t);
+      var a = el("a", "topic-row");
+      a.href = "#/t/" + t.id;
+      a.innerHTML =
+        '<span class="tr-num">' + (ti + 1) + "</span>" +
+        '<span class="tr-txt"><b>' + esc(t.en) + "</b>" +
+        '<span class="tr-ar" dir="rtl" lang="ar">' + esc(t.ar) + "</span></span>" +
+        '<span class="tr-meta">' + qn(st.total) + (st.answered ? " · " + st.correct + " correct" : "") + "</span>" +
+        '<span class="tr-go" aria-hidden="true">\u2192</span>';
+      list.appendChild(a);
+    });
+    main.appendChild(list);
 
     var nav = el("div", "ch-next");
-    var prev = idx > 0 ? C.chapters[idx - 1] : null;
-    var next = idx < C.chapters.length - 1 ? C.chapters[idx + 1] : null;
+    var prev = si > 0 ? SECTION_LIST[si - 1] : null;
+    var next = si < SECTION_LIST.length - 1 ? SECTION_LIST[si + 1] : null;
     if (prev) {
-      var bp = el("a", "btn btn-line", "← " + fmt(prev.title));
-      bp.href = "#/ch/" + prev.id; nav.appendChild(bp);
+      var bp = el("a", "btn btn-line", "\u2190 " + esc(prev.en));
+      bp.href = "#/s/" + prev.id; nav.appendChild(bp);
     } else nav.appendChild(el("span"));
     if (next) {
-      var bn = el("a", "btn btn-solid", fmt(next.title) + " →");
-      bn.href = "#/ch/" + next.id; nav.appendChild(bn);
+      var bn = el("a", "btn btn-solid", esc(next.en) + " \u2192");
+      bn.href = "#/s/" + next.id; nav.appendChild(bn);
     } else {
-      var be = el("a", "btn btn-solid", "The full exam →");
+      var be = el("a", "btn btn-solid", "The full exam \u2192");
       be.href = "#/exam"; nav.appendChild(be);
     }
     main.appendChild(nav);
+  }
+
+  function pageTopic(id) {
+    var t = TOPIC_BY_ID[id];
+    if (!t) { pageHome(); return; }
+    var sec = SECTION_BY_ID[t.sectionId];
+    var crumb = el("div", "crumb");
+    crumb.innerHTML = '<a href="#/">Home</a><span>/</span><a href="#/s/' + sec.id + '">' + esc(sec.en) + "</a><span>/</span><span>" + esc(t.en) + "</span>";
+    main.appendChild(crumb);
+
+    var head = el("section", "ch-head");
+    head.innerHTML =
+      '<span class="kicker">' + esc(sec.en) + " · " + esc(sec.ar) + "</span>" +
+      "<h1>" + esc(t.en) + "</h1>" +
+      '<p class="sec-ar-head" dir="rtl" lang="ar">' + esc(t.ar) + "</p>" +
+      "<p>" + fmt(t.intro) + "</p>";
+    main.appendChild(head);
+
+    var qs = topicQuestions(t);
+    var pw = el("section", "ch-prog");
+    var prog = progressBlock(statsOf(qs));
+    pw.appendChild(prog);
+    main.appendChild(pw);
+
+    var body = el("section", "ch-body");
+    body.appendChild(renderBlocks(topicBlocks(t)));
+    main.appendChild(body);
+
+    if (t.videoCh && window.renderChapterVideos) {
+      var vids = window.renderChapterVideos(t.videoCh, { el: el, fmt: fmt });
+      if (vids) main.appendChild(vids);
+    }
+
+    if (qs.length) {
+      main.appendChild(buildQuiz(qs, "Questions on " + t.en, {
+        note: "Choose one answer; the correction appears immediately with the reason. Your answers are saved on this device.",
+        onAnswer: function () { prog.update(statsOf(qs)); }
+      }));
+    }
+
+    var ti = ALL_TOPICS.indexOf(t);
+    var prev = ti > 0 ? ALL_TOPICS[ti - 1] : null;
+    var next = ti < ALL_TOPICS.length - 1 ? ALL_TOPICS[ti + 1] : null;
+    var nav = el("div", "ch-next");
+    if (prev) {
+      var bp = el("a", "btn btn-line", "\u2190 " + esc(prev.en));
+      bp.href = "#/t/" + prev.id; nav.appendChild(bp);
+    } else nav.appendChild(el("span"));
+    if (next) {
+      var bn = el("a", "btn btn-solid", esc(next.en) + " \u2192");
+      bn.href = "#/t/" + next.id; nav.appendChild(bn);
+    } else {
+      var be = el("a", "btn btn-solid", "The full exam \u2192");
+      be.href = "#/exam"; nav.appendChild(be);
+    }
+    main.appendChild(nav);
+
+    var back = el("div", "ch-next");
+    var bs = el("a", "btn btn-line", "All of " + esc(sec.en));
+    bs.href = "#/s/" + sec.id;
+    back.appendChild(bs);
+    main.appendChild(back);
   }
 
   function pageWrong() {
     var head = el("section", "ch-head");
     head.innerHTML =
       '<span class="kicker">Review</span><h1>My wrong answers</h1>' +
-      "<p>Every question you answered wrong, in a chapter quiz or in the full exam, with your answer, the correct answer and the explanation. It saves itself, so it is still here when you come back.</p>" +
-      '<p class="ar-inline" dir="rtl" lang="ar">كل سؤال تجاوبه غلط في أسئلة الشابترات أو في الامتحان بيتجمع هنا مع إجابتك والإجابة الصح والتفسير، ويفضل محفوظ على الجهاز.</p>';
+      "<p>Every question you answered wrong, in a topic's questions or in the full exam, with your answer, the correct answer and the explanation. It saves itself, so it is still here when you come back.</p>" +
+      '<p class="ar-inline" dir="rtl" lang="ar">كل سؤال تجاوبه غلط في أسئلة المواضيع أو في الامتحان بيتجمع هنا مع إجابتك والإجابة الصح والتفسير، ويفضل محفوظ على الجهاز.</p>';
     main.appendChild(head);
 
     var list = wrongList();
@@ -690,7 +807,7 @@
 
     var head = el("div");
     head.innerHTML = '<h1 style="font-size:clamp(22px,3.4vw,30px);margin-bottom:6px">The full exam</h1>' +
-      '<p style="color:#3d534f;margin:0 0 14px">' + EXAM.length + ' multiple choice questions on the whole course. Answer what you know and leave the rest, then press "Check my answers" to see your score and the breakdown by chapter.</p>' +
+      '<p style="color:#3d534f;margin:0 0 14px">' + EXAM.length + ' multiple choice questions on the whole course. Answer what you know and leave the rest, then press "Check my answers" to see your score and the breakdown by section.</p>' +
       '<p style="color:#3d534f;margin:0 0 14px">You have <b>120 minutes</b>. The clock starts the moment you open the exam and it keeps running if you leave the page and come back, so the time you see is the time you really have left. When it reaches zero the exam is handed in on its own.</p>';
     shell.appendChild(head);
 
@@ -844,9 +961,13 @@
     }
 
     var bd = el("div", "breakdown");
-    C.chapters.forEach(function (ch) {
-      var s = perCh[ch.id]; if (!s) return;
-      bd.appendChild(el("div", "bd", "<b>" + fmt(ch.title) + "</b><span>" + s.ok + " correct of " + s.n + "</span>"));
+    SECTION_LIST.forEach(function (sec) {
+      var n = 0, ok = 0;
+      Object.keys(perCh).forEach(function (chId) {
+        if ((CH_SECTION[chId] || "") === sec.id) { n += perCh[chId].n; ok += perCh[chId].ok; }
+      });
+      if (!n) return;
+      bd.appendChild(el("div", "bd", "<b>" + esc(sec.en) + " · " + esc(sec.ar) + "</b><span>" + ok + " correct of " + n + "</span>"));
     });
     shell.appendChild(bd);
 
@@ -880,7 +1001,7 @@
       location.hash = "#/exam";
       route();
     });
-    var b2 = el("a", "btn btn-line", "Back to the chapters");
+    var b2 = el("a", "btn btn-line", "Back to the sections");
     b2.href = "#/";
     var b3 = el("a", "btn btn-line", "My wrong answers");
     b3.href = "#/wrong";
@@ -1059,7 +1180,7 @@
     var end = el("div", "quiz-foot");
     var again = el("button", "btn btn-line", "Start again");
     again.type = "button";
-    var toHome = el("a", "btn btn-line", "Back to the chapters");
+    var toHome = el("a", "btn btn-line", "Back to the sections");
     toHome.href = "#/";
     var toExam = el("a", "btn btn-line", "The full exam");
     toExam.href = "#/exam";
@@ -1116,7 +1237,17 @@
     stopExamTimer();
     var active = "home";
     if (parts.length === 0) { pageHome(); active = "home"; }
-    else if (parts[0] === "ch" && parts[1]) { pageChapter(parts[1]); active = parts[1]; }
+    else if (parts[0] === "s" && parts[1]) { pageSection(parts[1]); active = parts[1]; }
+    else if (parts[0] === "t" && parts[1]) {
+      var tp = TOPIC_BY_ID[parts[1]];
+      pageTopic(parts[1]);
+      active = tp ? tp.sectionId : "home";
+    }
+    else if (parts[0] === "ch" && parts[1]) {
+      var target = "#/s/" + (CH_SECTION[parts[1]] || "diff");
+      if (location.hash !== target) { location.replace(target); return; }
+      pageHome(); active = "home";
+    }
     else if (parts[0] === "capsule") { pageCapsule(); active = "capsule"; }
     else if (parts[0] === "mistakes") { pageMistakes(); active = "mistakes"; }
     else if (parts[0] === "wrong") { pageWrong(); active = "wrong"; }
@@ -1144,9 +1275,7 @@
     if (!h.startsWith("/exam") && !/^q\d+$/.test(h)) window.scrollTo({ top: 0 });
     refreshSwipeHints();
     document.title = (C.meta && C.meta.title ? C.meta.title + " — " : "") +
-      (parts[0] === "ch" ? (function () {
-        var t = ""; C.chapters.forEach(function (c) { if (c.id === parts[1]) t = c.title; }); return t;
-      })() : parts[0] === "exam" ? "The full exam" : parts[0] === "capsule" ? "Numbers capsule" : parts[0] === "mistakes" ? "Mistakes bank" : parts[0] === "wrong" ? "My wrong answers" : parts[0] === "formulas" ? "Formulas and constants" : parts[0] === "finalqs" ? "Final exam questions" : parts[0] === "videos" ? "Videos — فيديوهات شرح لمنهج الرياضة كامل" : "Home");
+      (parts[0] === "s" ? (SECTION_BY_ID[parts[1]] ? SECTION_BY_ID[parts[1]].en : "") : parts[0] === "t" ? (TOPIC_BY_ID[parts[1]] ? TOPIC_BY_ID[parts[1]].en : "") : parts[0] === "exam" ? "The full exam" : parts[0] === "capsule" ? "Numbers capsule" : parts[0] === "mistakes" ? "Mistakes bank" : parts[0] === "wrong" ? "My wrong answers" : parts[0] === "formulas" ? "Formulas and constants" : parts[0] === "finalqs" ? "Final exam questions" : parts[0] === "videos" ? "Videos — فيديوهات شرح لمنهج الرياضة كامل" : "Home");
   }
 
   document.getElementById("menuBtn").addEventListener("click", function () {
