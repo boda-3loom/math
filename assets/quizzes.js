@@ -800,5 +800,79 @@ window.QUIZZES = {
       a: 0,
       e: "The asymptotes are $y = \\pm \\dfrac{b}{a}x$ with $a = 3$ and $b = 4$, so $y = \\pm \\dfrac{4}{3}x$."
     }
+  ],
+  ch12: [
+    {
+      q: "$\\cos^2 x$, written in terms of $\\cos 2x$, is:",
+      o: ["$\\dfrac{1}{2}\\left(1 + \\cos 2x\\right)$", "$\\dfrac{1}{2}\\left(1 - \\cos 2x\\right)$", "$1 - \\cos 2x$", "$2\\cos 2x$"],
+      a: 0,
+      e: "From $\\cos 2x = 2\\cos^2 x - 1$, solving for $\\cos^2 x$ gives $\\cos^2 x = \\dfrac{1}{2}\\left(1 + \\cos 2x\\right)$."
+    },
+    {
+      q: "$\\sin^2 x$, written in terms of $\\cos 2x$, is:",
+      o: ["$\\dfrac{1}{2}\\left(1 - \\cos 2x\\right)$", "$\\dfrac{1}{2}\\left(1 + \\cos 2x\\right)$", "$1 + \\cos 2x$", "$2\\sin 2x$"],
+      a: 0,
+      e: "From $\\cos 2x = 1 - 2\\sin^2 x$, solving for $\\sin^2 x$ gives $\\sin^2 x = \\dfrac{1}{2}\\left(1 - \\cos 2x\\right)$."
+    },
+    {
+      q: "$\\displaystyle\\int \\sin^5 x\\cos x\\,dx$ equals:",
+      o: ["$\\dfrac{\\sin^6 x}{6} + C$", "$\\dfrac{\\cos^6 x}{6} + C$", "$-\\dfrac{\\sin^6 x}{6} + C$", "$5\\sin^4 x\\cos^2 x + C$"],
+      a: 0,
+      e: "With $u = \\sin x$, $du = \\cos x\\,dx$, so the integral is $\\displaystyle\\int u^5 du = \\dfrac{u^6}{6} + C$."
+    },
+    {
+      q: "$\\displaystyle\\int \\cos^4 x\\,dx$ equals:",
+      o: ["$\\dfrac{3x}{8} + \\dfrac{\\sin 2x}{4} + \\dfrac{\\sin 4x}{32} + C$", "$\\dfrac{x}{4} + \\dfrac{\\sin 2x}{4} + C$", "$\\dfrac{3x}{8} + \\dfrac{\\sin 4x}{32} + C$", "$\\dfrac{\\sin^5 x}{5} + C$"],
+      a: 0,
+      e: "Lower the power twice: $\\cos^4 x = \\dfrac{1}{4}\\left(1 + 2\\cos 2x + \\dfrac{1 + \\cos 4x}{2}\\right)$, and integrating term by term gives $\\dfrac{3x}{8} + \\dfrac{\\sin 2x}{4} + \\dfrac{\\sin 4x}{32} + C$."
+    },
+    {
+      q: "$\\displaystyle\\int \\sin^5 x\\,dx$ equals:",
+      o: ["$-\\cos x + \\dfrac{2}{3}\\cos^3 x - \\dfrac{1}{5}\\cos^5 x + C$", "$\\cos x - \\dfrac{2}{3}\\cos^3 x + \\dfrac{1}{5}\\cos^5 x + C$", "$\\dfrac{\\sin^6 x}{6} + C$", "$-\\cos x + \\cos^3 x - \\cos^5 x + C$"],
+      a: 0,
+      e: "Keep one $\\sin x$, write the rest as $(1 - \\cos^2 x)^2$, and substitute $u = \\cos x$ with $du = -\\sin x\\,dx$."
+    },
+    {
+      q: "For $\\displaystyle\\int \\sin^n x\\,dx$ with $n$ even, the method is to:",
+      o: ["Lower the power with $\\sin^2 x = \\dfrac{1}{2}(1 - \\cos 2x)$ and repeat", "Keep one factor of $\\sin x$ and substitute $u = \\cos x$", "Substitute $u = \\tan x$", "Use integration by parts"],
+      a: 0,
+      e: "When $n$ is even no factor is left over for a differential, so substitution cannot work; the half-angle form lowers the power and the process repeats."
+    },
+    {
+      q: "$\\dfrac{d}{dx}\\tan^{-1} 3x$ equals:",
+      o: ["$\\dfrac{3}{1 + 9x^2}$", "$\\dfrac{1}{1 + 9x^2}$", "$\\dfrac{3}{1 + 3x^2}$", "$\\dfrac{9}{1 + 9x^2}$"],
+      a: 0,
+      e: "The chain rule multiplies by the derivative of $3x$: $\\dfrac{3}{1 + (3x)^2} = \\dfrac{3}{1 + 9x^2}$."
+    },
+    {
+      q: "$\\displaystyle\\int \\dfrac{dx}{9 + x^2}$ equals:",
+      o: ["$\\dfrac{1}{3}\\tan^{-1}\\dfrac{x}{3} + C$", "$\\tan^{-1}\\dfrac{x}{3} + C$", "$\\dfrac{1}{3}\\ln\\left|9 + x^2\\right| + C$", "$\\dfrac{1}{9}\\tan^{-1}\\dfrac{x}{9} + C$"],
+      a: 0,
+      e: "The standard form with $a^2 = 9$, so $a = 3$: $\\dfrac{1}{a}\\tan^{-1}\\dfrac{x}{a} + C = \\dfrac{1}{3}\\tan^{-1}\\dfrac{x}{3} + C$."
+    },
+    {
+      q: "$\\displaystyle\\int \\dfrac{dx}{\\sqrt{4x - x^2}}$ equals:",
+      o: ["$\\sin^{-1}\\dfrac{x - 2}{2} + C$", "$\\sin^{-1}\\dfrac{x}{2} + C$", "$\\dfrac{1}{2}\\sin^{-1}\\dfrac{x - 2}{2} + C$", "$\\tan^{-1}\\dfrac{x - 2}{2} + C$"],
+      a: 0,
+      e: "Complete the square: $4x - x^2 = 4 - (x - 2)^2$, so the integral is the standard form with $a = 2$ and $x$ replaced by $x - 2$."
+    },
+    {
+      q: "$\\displaystyle\\int \\dfrac{\\tan\\theta\\,d\\theta}{\\cos\\theta + 4\\sec\\theta}$ equals:",
+      o: ["$-\\dfrac{1}{2}\\tan^{-1}\\dfrac{\\cos\\theta}{2} + C$", "$\\dfrac{1}{2}\\tan^{-1}\\dfrac{\\cos\\theta}{2} + C$", "$-\\tan^{-1}\\dfrac{\\cos\\theta}{2} + C$", "$\\dfrac{1}{4}\\tan^{-1}\\cos\\theta + C$"],
+      a: 0,
+      e: "Multiplying through by $\\cos\\theta$ gives $\\displaystyle\\int\\dfrac{\\sin\\theta\\,d\\theta}{\\cos^2\\theta + 4}$; with $u = \\cos\\theta$ that is $-\\displaystyle\\int\\dfrac{du}{u^2 + 4} = -\\dfrac{1}{2}\\tan^{-1}\\dfrac{u}{2} + C$."
+    },
+    {
+      q: "$\\tan^2 x + 1$ equals:",
+      o: ["$\\sec^2 x$", "$\\csc^2 x$", "$\\cot^2 x$", "$1$"],
+      a: 0,
+      e: "Divide $\\sin^2 x + \\cos^2 x = 1$ by $\\cos^2 x$: $\\tan^2 x + 1 = \\sec^2 x$."
+    },
+    {
+      q: "$\\sin\\dfrac{\\pi}{6}$ equals:",
+      o: ["$\\dfrac{1}{2}$", "$\\dfrac{\\sqrt{2}}{2}$", "$\\dfrac{\\sqrt{3}}{2}$", "$1$"],
+      a: 0,
+      e: "$\\dfrac{\\pi}{6}$ is $30^\\circ$, and $\\sin 30^\\circ = \\dfrac{1}{2}$; the value $\\dfrac{\\sqrt{3}}{2}$ is $\\cos 30^\\circ$."
+    }
   ]
 };
