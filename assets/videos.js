@@ -272,7 +272,8 @@ window.CHAPTER_VIDEOS = {
   window.renderVideoPage = function (main, helpers) {
     var head = document.createElement("section");
     head.className = "ch-head";
-    head.innerHTML = '<span class="kicker">From him</span><h1 dir="auto">videos — فيديوهات شرح لمنهج الرياضة كامل</h1>' +
+    head.innerHTML = '<span class="page-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="5.6" width="18.4" height="12.8" rx="3.4"/><path d="M10.2 9.4 15 12l-4.8 2.6z"/></svg></span>' +
+      '<span class="kicker">From him</span><h1 dir="auto">videos — فيديوهات شرح لمنهج الرياضة كامل</h1>' +
       '<p>' + (window.VIDEOS.meta.lede || "") + "</p>" +
       '<p class="ar-inline" dir="rtl" lang="ar">' + (window.VIDEOS.meta.ar || "") + "</p>";
     main.appendChild(head);

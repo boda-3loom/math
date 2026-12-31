@@ -298,6 +298,7 @@
     ch11: '<path d="M4 18c2-11 14-11 16 0"/><path d="M3 20.5h18"/><circle cx="12" cy="9.4" r="1.5"/>',
     ch12: '<path d="M12 3.4v17.2M4.2 12h15.6"/><path d="M5.4 17.2c3.6-7.4 9.6-7.4 13.2 0"/>',
     formulas: '<rect x="3.2" y="3.2" width="17.6" height="17.6" rx="2.6"/><path d="M7.4 9h9.2M7.4 12.4h9.2M7.4 15.8h5.4"/>',
+    videos: '<rect x="2.8" y="5.6" width="18.4" height="12.8" rx="3.4"/><path d="M10.2 9.4 15 12l-4.8 2.6z"/>',
     capsule: '<path d="M9 3 7 21M17 3l-2 18M3.5 8.5h17M3 15.5h17"/>',
     mistakes: '<path d="M12 3.5 2.6 20h18.8z"/><path d="M12 9.2v4.6M12 17.1v.4"/>',
     wrong: '<circle cx="12" cy="12" r="8.6"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/>',
