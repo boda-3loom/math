@@ -364,7 +364,7 @@
     { nav: "mistakes", href: "#/mistakes", name: "Mistakes bank", desc: "Common exam mistakes" },
     { nav: "wrong", href: "#/wrong", name: "My wrong answers", desc: "Review what you missed" },
     { nav: "finalqs", href: "#/finalqs", name: "Exam papers", desc: "Model B1 solved, more papers to come" },
-    { nav: "exam", href: "#/exam", name: "Full exam", desc: EXAM.length + " questions · 120 minutes", exam: true }
+    { nav: "exam", href: "#/exam", name: "Full exam", desc: EXAM.length + " questions · 80 minutes", exam: true }
   ];
   function navGrid(active) {
     var wrap = el("section", "navgrid-wrap");
@@ -730,7 +730,7 @@
       else window.localStorage.removeItem(EXAM_SUBMITTED_KEY);
     } catch (e) {}
   }
-  var EXAM_DURATION = 120 * 60;               /* seconds */
+  var EXAM_DURATION = 80 * 60;                /* seconds */
   var EXAM_DEADLINE_KEY = "gm-exam-deadline";
   var EXAM_TOOK_KEY = "gm-exam-took";
   var EXAM_TIMEDOUT_KEY = "gm-exam-timedout";
@@ -797,7 +797,7 @@
     var head = el("div");
     head.innerHTML = '<h1 style="font-size:clamp(22px,3.4vw,30px);margin-bottom:6px">The full exam</h1>' +
       '<p style="color:#3d534f;margin:0 0 14px">' + EXAM.length + ' multiple choice questions on the whole course. Answer what you know and leave the rest, then press "Check my answers" to see your score and the breakdown by section.</p>' +
-      '<p style="color:#3d534f;margin:0 0 14px">You have <b>120 minutes</b>. The clock starts the moment you open the exam and it keeps running if you leave the page and come back, so the time you see is the time you really have left. When it reaches zero the exam is handed in on its own.</p>';
+      '<p style="color:#3d534f;margin:0 0 14px">You have <b>80 minutes</b>. The clock starts the moment you open the exam and it keeps running if you leave the page and come back, so the time you see is the time you really have left. When it reaches zero the exam is handed in on its own.</p>';
     shell.appendChild(head);
 
     var bar = el("div", "exam-bar fq-bar");
@@ -938,13 +938,13 @@
       '<div class="val">' + pct + '%<small>' + score + " of " + total + "</small></div></div>" +
       "<h3>" + (pct >= 80 ? "Excellent, you are ready for the final" : pct >= 60 ? "Good, a few points need review" : "Go back over the chapters") + "</h3>" +
       "<p>You answered " + score + " question" + (score === 1 ? "" : "s") + " correctly out of " + total + ".</p>" +
-      '<p class="res-time">Time taken: <b>' + fmtClock(tookSec) + "</b> of 120:00</p>";
+      '<p class="res-time">Time taken: <b>' + fmtClock(tookSec) + "</b> of " + fmtClock(EXAM_DURATION) + "</p>";
     shell.appendChild(res);
 
     if (timedOut) {
       var answered = Object.keys(examState.answers).length;
       var tu = el("div", "timeup");
-      tu.innerHTML = "<div><b>Time's up.</b> The 120 minutes ran out, so the exam was handed in automatically. " +
+      tu.innerHTML = "<div><b>Time's up.</b> The 80 minutes ran out, so the exam was handed in automatically. " +
         answered + " of " + total + " questions were answered before the clock stopped.</div>";
       shell.appendChild(tu);
     }
