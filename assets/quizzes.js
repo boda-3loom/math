@@ -282,5 +282,79 @@ window.QUIZZES = {
       a: 1,
       e: "$\\dfrac{0}{0}$. First: $\\dfrac{e^{x} - 1}{2x}$, still $\\dfrac{0}{0}$. Second: $\\dfrac{e^{x}}{2} \\to \\dfrac{1}{2}$."
     }
+  ],
+  ch5: [
+    {
+      q: "Find $\\displaystyle\\int x e^{x}\\,dx$.",
+      o: ["$(x - 1)e^{x} + c$", "$(x + 1)e^{x} + c$", "$xe^{x} + c$", "$x e^{x} + x + c$"],
+      a: 0,
+      e: "By parts with $u = x$ and $dv = e^{x}dx$: $xe^{x} - \\displaystyle\\int e^{x}dx = (x - 1)e^{x} + c$."
+    },
+    {
+      q: "Find $\\displaystyle\\int \\ln x\\,dx$.",
+      o: ["$x\\ln x + x + c$", "$x\\ln x - x + c$", "$\\dfrac{\\ln x}{x} + c$", "$\\dfrac{x}{\\ln x} + c$"],
+      a: 1,
+      e: "By parts with $u = \\ln x$ and $dv = dx$: $x\\ln x - \\displaystyle\\int x\\cdot\\dfrac{1}{x}dx = x\\ln x - x + c$."
+    },
+    {
+      q: "Find $\\displaystyle\\int x\\cos x\\,dx$.",
+      o: ["$x\\sin x + \\cos x + c$", "$x\\sin x - \\cos x + c$", "$-x\\sin x + \\cos x + c$", "$x\\cos x + \\sin x + c$"],
+      a: 0,
+      e: "By parts with $u = x$, $dv = \\cos x\\,dx$: $x\\sin x - \\displaystyle\\int \\sin x\\,dx = x\\sin x + \\cos x + c$."
+    },
+    {
+      q: "Find $\\displaystyle\\int x^{2}e^{x}\\,dx$.",
+      o: ["$(x^{2} + 2x + 2)e^{x} + c$", "$(x^{2} - 2x + 2)e^{x} + c$", "$(x^{2} - 2x)e^{x} + c$", "$x^{2}e^{x} + c$"],
+      a: 1,
+      e: "By parts twice: $x^{2}e^{x} - 2\\displaystyle\\int xe^{x}dx = x^{2}e^{x} - 2(x - 1)e^{x} + c = (x^{2} - 2x + 2)e^{x} + c$."
+    },
+    {
+      q: "Find $\\displaystyle\\int \\sin^{2}x\\,dx$.",
+      o: ["$\\dfrac{x}{2} + \\dfrac{\\sin 2x}{4} + c$", "$\\dfrac{x}{2} - \\dfrac{\\sin 2x}{4} + c$", "$\\dfrac{\\sin^{3}x}{3} + c$", "$x - \\dfrac{\\sin 2x}{2} + c$"],
+      a: 1,
+      e: "Use $\\sin^{2}x = \\dfrac{1 - \\cos 2x}{2}$: $\\dfrac{x}{2} - \\dfrac{\\sin 2x}{4} + c$."
+    },
+    {
+      q: "Find $\\displaystyle\\int \\dfrac{dx}{x^{2} + 4x + 13}$.",
+      o: ["$\\dfrac{1}{3}\\tan^{-1}\\dfrac{x + 2}{3} + c$", "$\\tan^{-1}\\dfrac{x + 2}{3} + c$", "$\\dfrac{1}{2}\\tan^{-1}\\dfrac{x + 2}{2} + c$", "$\\ln|x^{2} + 4x + 13| + c$"],
+      a: 0,
+      e: "Complete the square: $x^{2} + 4x + 13 = (x + 2)^{2} + 9$, then $\\displaystyle\\int\\dfrac{du}{u^{2} + 9} = \\dfrac{1}{3}\\tan^{-1}\\dfrac{u}{3} + c$."
+    },
+    {
+      q: "Find $\\displaystyle\\int \\dfrac{2x + 3}{x^{2} - 4}\\,dx$.",
+      o: ["$\\dfrac{7}{4}\\ln|x - 2| + \\dfrac{1}{4}\\ln|x + 2| + c$", "$\\dfrac{1}{4}\\ln|x - 2| + \\dfrac{7}{4}\\ln|x + 2| + c$", "$(2x + 3)\\ln|x^{2} - 4| + c$", "$\\dfrac{7}{4}\\ln|x + 2| + \\dfrac{1}{4}\\ln|x - 2| + c$"],
+      a: 0,
+      e: "Partial fractions give $A = \\dfrac{7}{4}$ at $x = 2$ and $B = \\dfrac{1}{4}$ at $x = -2$."
+    },
+    {
+      q: "Find $\\displaystyle\\int \\dfrac{dx}{x\\ln x}$.",
+      o: ["$\\ln|x\\ln x| + c$", "$\\ln|\\ln x| + c$", "$\\dfrac{(\\ln x)^{2}}{2} + c$", "$\\dfrac{1}{\\ln x} + c$"],
+      a: 1,
+      e: "Substitute $u = \\ln x$, so $du = \\dfrac{dx}{x}$, and the integral is $\\displaystyle\\int\\dfrac{du}{u} = \\ln|u| + c$."
+    },
+    {
+      q: "Find $\\displaystyle\\int \\dfrac{x}{1 + x^{2}}\\,dx$.",
+      o: ["$\\dfrac{1}{2}\\ln(1 + x^{2}) + c$", "$\\ln(1 + x^{2}) + c$", "$\\dfrac{1}{2}\\tan^{-1}x + c$", "$\\dfrac{1}{1 + x^{2}} + c$"],
+      a: 0,
+      e: "Substitute $u = 1 + x^{2}$, so $du = 2x\\,dx$ and $x\\,dx = \\dfrac{1}{2}du$: the integral is $\\dfrac{1}{2}\\ln u + c$."
+    },
+    {
+      q: "Find $\\displaystyle\\int \\dfrac{dx}{1 + e^{x}}$.",
+      o: ["$\\ln(1 + e^{x}) + c$", "$x - \\ln(1 + e^{x}) + c$", "$x + \\ln(1 + e^{x}) + c$", "$-\\ln(1 + e^{x}) + c$"],
+      a: 1,
+      e: "Multiply top and bottom by $e^{-x}$: the integrand becomes $\\dfrac{e^{-x}}{e^{-x} + 1}$, and substituting $u = 1 + e^{-x}$ gives $-\\ln(1 + e^{-x}) + c$, which is the same as $x - \\ln(1 + e^{x}) + c$."
+    },
+    {
+      q: "Find $\\displaystyle\\int \\dfrac{x^{2} + 1}{(x^{3} + 3x)^{4}}\\,dx$.",
+      o: ["$-\\dfrac{1}{9(x^{3} + 3x)^{3}} + c$", "$\\dfrac{1}{3(x^{3} + 3x)^{3}} + c$", "$-\\dfrac{1}{3(x^{3} + 3x)^{3}} + c$", "$-\\dfrac{3}{(x^{3} + 3x)^{3}} + c$"],
+      a: 0,
+      e: "Substitute $u = x^{3} + 3x$, so $(x^{2} + 1)dx = \\dfrac{1}{3}du$, and $\\dfrac{1}{3}\\displaystyle\\int u^{-4}du = -\\dfrac{1}{9u^{3}} + c$."
+    },
+    {
+      q: "Find $\\displaystyle\\int \\cos^{3}x\\,dx$.",
+      o: ["$\\sin x - \\dfrac{\\sin^{3}x}{3} + c$", "$\\sin x + \\dfrac{\\sin^{3}x}{3} + c$", "$\\dfrac{\\cos^{4}x}{4} + c$", "$-\\dfrac{\\cos^{3}x}{3} + c$"],
+      a: 0,
+      e: "Write $\\cos^{3}x = \\cos x(1 - \\sin^{2}x)$ and substitute $u = \\sin x$: $\\displaystyle\\int (1 - u^{2})du = u - \\dfrac{u^{3}}{3} + c$."
+    }
   ]
 };
