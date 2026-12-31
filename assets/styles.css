@@ -473,21 +473,25 @@ sub{font-size:.68em;line-height:0;vertical-align:sub;font-weight:600}
 .ng-card.on{background:var(--teal-soft);border-color:#9fd0c7}
 .ng-card.on .ng-ic{background:#fff;color:var(--teal-deep)}
 .ng-card.on .ng-txt b{color:var(--teal-deep)}
-.ng-card.ng-exam{
+/* the three papers: one long full-width card each, stacked */
+.ng-card.ng-wide{
   grid-column:1 / -1;
   background:linear-gradient(135deg,var(--teal),var(--teal-deep));
   border-color:var(--teal-deep);color:#fff;
   box-shadow:0 14px 26px -18px rgba(15,118,110,1);
+  padding:14px 16px;
 }
-.ng-card.ng-exam .ng-ic{background:rgba(255,255,255,.18);color:#fff}
-.ng-card.ng-exam .ng-txt small{color:rgba(255,255,255,.85)}
-.ng-card.ng-exam:hover{color:#fff;border-color:var(--teal-deep)}
+.ng-card.ng-wide .ng-ic{background:rgba(255,255,255,.18);color:#fff;width:40px;height:40px}
+.ng-card.ng-wide .ng-txt b{font-size:16px}
+.ng-card.ng-wide .ng-txt small{color:rgba(255,255,255,.85)}
+.ng-card.ng-wide:hover{color:#fff;border-color:var(--teal-deep);background:linear-gradient(135deg,#128079,var(--teal-deep))}
+.ng-card.ng-wide.on{background:linear-gradient(135deg,#128079,var(--teal-deep));border-color:#9fd0c7}
+.ng-card.ng-wide.on .ng-txt b{color:#fff}
 .ng-card:focus-visible{outline:3px solid #9fd0c7;outline-offset:2px}
 
 @media (min-width:760px){
   .navgrid{grid-template-columns:repeat(3,1fr);gap:12px}
   .ng-card{padding:13px 14px;gap:12px}
-  .ng-card.ng-exam{grid-column:auto}
   .ng-ic{width:38px;height:38px}
   .ng-txt b{font-size:15px}
   .ng-txt small{font-size:12.5px}

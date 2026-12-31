@@ -365,20 +365,20 @@
     { nav: "capsule", href: "#/capsule", name: "Numbers and formulas", desc: "Constants and conversions" },
     { nav: "mistakes", href: "#/mistakes", name: "Mistakes bank", desc: "Common exam mistakes" },
     { nav: "wrong", href: "#/wrong", name: "My wrong answers", desc: "Review what you missed" },
-    { nav: "finalqs", href: "#/finalqs", name: "Exam papers", desc: "Model B1 solved, more papers to come" },
-    { nav: "exam", href: "#/exam", name: "MCQ Questions", desc: EXAM.length + " questions · no time limit", exam: true },
-    { nav: "writing", href: "#/writing", name: "Writing Questions", desc: writingTotal() + " written questions · full solutions", writing: true }
+    { nav: "exam", href: "#/exam", name: "MCQ Questions", desc: "", wide: true },
+    { nav: "writing", href: "#/writing", name: "Writing Questions", desc: writingTotal() + " written questions · full solutions", wide: true },
+    { nav: "finalqs", href: "#/finalqs", name: "Midterm Questions", desc: "", wide: true }
   ];
   function navGrid(active) {
     var wrap = el("section", "navgrid-wrap");
     wrap.setAttribute("aria-label", "Sections");
     var g = el("div", "navgrid");
     NAV_ITEMS.forEach(function (it) {
-      var a = el("a", "ng-card" + (it.exam ? " ng-exam" : "") + (it.writing ? " ng-write" : "") + (it.nav === active ? " on" : ""));
+      var a = el("a", "ng-card" + (it.wide ? " ng-wide" : "") + (it.nav === active ? " on" : ""));
       a.href = it.href;
       if (it.nav === active) a.setAttribute("aria-current", "page");
       a.innerHTML = '<span class="ng-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + IC[it.nav] + "</svg></span>" +
-        '<span class="ng-txt"><b>' + it.name + "</b><small>" + it.desc + "</small></span>";
+        '<span class="ng-txt"><b>' + it.name + "</b>" + (it.desc ? "<small>" + it.desc + "</small>" : "") + "</span>";
       g.appendChild(a);
     });
     wrap.appendChild(g);
@@ -507,7 +507,7 @@
     var t4 = el("a", "card gold");
     t4.href = "#/finalqs";
     var nFq = fqTotalCount().total;
-    t4.innerHTML = '<span class="kicker">His own papers</span><h3>Exam papers</h3><p>' + nFq + ' questions from Model B1, the midterm paper, all on one page. Every question marks itself the moment you answer it, and shows the right answer when you miss it.</p><span class="card-foot"><span>' + nFq + ' questions</span><span class="go">Open →</span></span>';
+    t4.innerHTML = '<span class="kicker">His own papers</span><h3>Midterm Questions</h3><p>' + nFq + ' questions from Model B1, the midterm paper, all on one page. Every question marks itself the moment you answer it, and shows the right answer when you miss it.</p><span class="card-foot"><span>' + nFq + ' questions</span><span class="go">Open →</span></span>';
     tools.appendChild(t4);
     frag.appendChild(tools);
 
@@ -995,7 +995,7 @@
     var head = el("section", "ch-head");
     head.innerHTML =
       '<span class="kicker">His own papers</span>' +
-      "<h1>Exam papers</h1>" +
+      "<h1>Midterm Questions</h1>" +
       '<div class="en">' + FQ.length + " papers · " + fqTotalCount().total + " questions</div>" +
       "<p>" + fmt(FQM.lede || "") + "</p>" +
       '<p class="ar-inline" dir="rtl" lang="ar">' + fmt(FQM.ar || "") + "</p>";
@@ -1287,7 +1287,7 @@
     if (!h.startsWith("/exam") && !/^q\d+$/.test(h)) window.scrollTo({ top: 0 });
     refreshSwipeHints();
     document.title = (C.meta && C.meta.title ? C.meta.title + " — " : "") +
-      (parts[0] === "s" ? (SECTION_BY_ID[parts[1]] ? SECTION_BY_ID[parts[1]].en : "") : parts[0] === "t" ? (TOPIC_BY_ID[parts[1]] ? TOPIC_BY_ID[parts[1]].en : "") : parts[0] === "exam" ? "MCQ Questions" : parts[0] === "capsule" ? "Numbers capsule" : parts[0] === "mistakes" ? "Mistakes bank" : parts[0] === "wrong" ? "My wrong answers" : parts[0] === "formulas" ? "Formulas and constants" : parts[0] === "writing" ? "Writing Questions" : parts[0] === "finalqs" ? "Exam papers" : parts[0] === "videos" ? "Videos — فيديوهات شرح لمنهج الرياضة كامل" : "Home");
+      (parts[0] === "s" ? (SECTION_BY_ID[parts[1]] ? SECTION_BY_ID[parts[1]].en : "") : parts[0] === "t" ? (TOPIC_BY_ID[parts[1]] ? TOPIC_BY_ID[parts[1]].en : "") : parts[0] === "exam" ? "MCQ Questions" : parts[0] === "capsule" ? "Numbers capsule" : parts[0] === "mistakes" ? "Mistakes bank" : parts[0] === "wrong" ? "My wrong answers" : parts[0] === "formulas" ? "Formulas and constants" : parts[0] === "writing" ? "Writing Questions" : parts[0] === "finalqs" ? "Midterm Questions" : parts[0] === "videos" ? "Videos — فيديوهات شرح لمنهج الرياضة كامل" : "Home");
   }
 
   document.getElementById("menuBtn").addEventListener("click", function () {
