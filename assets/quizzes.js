@@ -504,5 +504,79 @@ window.QUIZZES = {
       a: 1,
       e: "$\\Delta = 2 - 2 = 0$ and $\\Delta_x = 4 - 5 = -1 \\neq 0$, so the lines are parallel and there is no solution."
     }
+  ],
+  ch8: [
+    {
+      q: "Solve $x^2 - 4x + 3 = 0$.",
+      o: ["$x = 1$ or $x = 3$", "$x = -1$ or $x = -3$", "$x = 3$ only", "$x = 4$ or $x = 3$"],
+      a: 0,
+      e: "$\\Delta = 16 - 12 = 4$, so $x = \\dfrac{4 \\pm 2}{2} = 3$ or $1$."
+    },
+    {
+      q: "Solve $x^2 + 4 = 0$.",
+      o: ["$x = \\pm 2i$", "$x = \\pm 2$", "$x = 2i$ only", "No solution at all"],
+      a: 0,
+      e: "$x^2 = -4$, so $x = \\pm\\sqrt{-4} = \\pm 2i$."
+    },
+    {
+      q: "Find $(2 + 3i)(4 + 5i)$.",
+      o: ["$-7 + 22i$", "$8 + 15i$", "$23 + 22i$", "$-7 + 2i$"],
+      a: 0,
+      e: "$8 + 10i + 12i + 15i^2 = 8 + 22i - 15 = -7 + 22i$."
+    },
+    {
+      q: "Find $(2 + 3i)(2 - 3i)$.",
+      o: ["$13$", "$4 - 9i$", "$5$", "$-5$"],
+      a: 0,
+      e: "The product of a number and its conjugate is $x^2 + y^2 = 4 + 9 = 13$."
+    },
+    {
+      q: "The equation whose roots are $2 + 3i$ and $2 - 3i$ is:",
+      o: ["$x^2 - 4x + 13 = 0$", "$x^2 + 4x + 13 = 0$", "$x^2 - 4x - 13 = 0$", "$x^2 + 13x - 4 = 0$"],
+      a: 0,
+      e: "Sum $= 4$ and product $= 4 + 9 = 13$, so $x^2 - (\\alpha + \\beta)x + \\alpha\\beta = x^2 - 4x + 13$."
+    },
+    {
+      q: "Solve $x^2 - 4x - 3 = 0$.",
+      o: ["$x = 2 \\pm \\sqrt{7}$", "$x = -2 \\pm \\sqrt{7}$", "$x = 4 \\pm \\sqrt{7}$", "$x = 2 \\pm \\sqrt{3}$"],
+      a: 0,
+      e: "$\\Delta = 16 + 12 = 28$, so $x = \\dfrac{4 \\pm \\sqrt{28}}{2} = 2 \\pm \\sqrt{7}$."
+    },
+    {
+      q: "For $x^3 - 9x^2 + 11x + 21 = 0$, the sum of two roots is 2. The roots are:",
+      o: ["$3, -1, 7$", "$1, 2, 6$", "$-3, 1, 7$", "$3, 1, 5$"],
+      a: 0,
+      e: "The third root is $9 - 2 = 7$, and $\\alpha\\beta\\gamma = -21$ gives $\\alpha\\beta = -3$ with $\\alpha + \\beta = 2$: $t^2 - 2t - 3 = 0$."
+    },
+    {
+      q: "For $3x^3 - 7x^2 - 36x - 20 = 0$, the sum of two roots is 3. The roots are:",
+      o: ["$5, -2, -\\dfrac{2}{3}$", "$5, 2, \\dfrac{2}{3}$", "$-5, 2, -\\dfrac{2}{3}$", "$5, -2, \\dfrac{2}{3}$"],
+      a: 0,
+      e: "The sum of the roots is $\\dfrac{7}{3}$, so the third root is $-\\dfrac{2}{3}$; the product gives $\\alpha\\beta = -10$, so the pair solves $t^2 - 3t - 10 = 0$."
+    },
+    {
+      q: "$x^3 - x^2 - 21x + 45 = 0$ has a repeated root. The roots are:",
+      o: ["$3, 3, -5$", "$-3, -3, 5$", "$5, 5, -9$", "$3, -3, 5$"],
+      a: 0,
+      e: "$f'(x) = 3x^2 - 2x - 21 = (3x + 7)(x - 3)$, and only $x = 3$ satisfies the equation itself; the third root is $1 - 6 = -5$."
+    },
+    {
+      q: "The roots of $x^3 - 6x^2 + 3x + 10 = 0$ form an arithmetic progression. They are:",
+      o: ["$-1, 2, 5$", "$0, 2, 4$", "$-2, 1, 4$", "$-1, 1, 6$"],
+      a: 0,
+      e: "With roots $\\alpha - d$, $\\alpha$, $\\alpha + d$: $3\\alpha = 6$ gives $\\alpha = 2$, and $3\\alpha^2 - d^2 = 3$ gives $d^2 = 9$."
+    },
+    {
+      q: "The roots of $2x^3 - 21x^2 + 42x - 16 = 0$ form a geometric progression. They are:",
+      o: ["$\\dfrac{1}{2}, 2, 8$", "$2, 4, 8$", "$\\dfrac{1}{4}, 2, 8$", "$1, 2, 8$"],
+      a: 0,
+      e: "With roots $\\dfrac{a}{r}$, $a$, $ar$: $a^3 = 8$ gives $a = 2$, then $r + \\dfrac{1}{r} = \\dfrac{17}{4}$ gives $r = 4$ or $r = \\dfrac{1}{4}$."
+    },
+    {
+      q: "One root of $x^4 - 9x^3 + 39x^2 - 89x + 78 = 0$ is $2 - 3i$. The other three roots are:",
+      o: ["$2 + 3i,\\ 2,\\ 3$", "$2 + 3i,\\ -2,\\ -3$", "$-2 + 3i,\\ 2,\\ 3$", "$2 + 3i,\\ 3,\\ 3$"],
+      a: 0,
+      e: "The conjugate $2 + 3i$ is also a root, giving the factor $x^2 - 4x + 13$; dividing leaves $x^2 - 5x + 6 = (x - 2)(x - 3)$."
+    }
   ]
 };
