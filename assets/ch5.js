@@ -140,6 +140,22 @@ window.CONTENT.chapters.push({
       ]
     },
     {
+      t: "p",
+      x: "When $u$ is a polynomial, every round of by parts lowers its degree by one, so a long question is really a table. One column is differentiated until it reaches zero, the other is integrated the same number of times, and the answer is read off the diagonals with alternating signs, $+ - + -$."
+    },
+    {
+      t: "ex",
+      title: "Example 5.9b (the table method, on a polynomial of degree two)",
+      lines: [
+        "$\\displaystyle\\int \\left(x^{2} + 7x - 5\\right)\\cos 2x\\,dx$.",
+        "Differentiate $x^{2} + 7x - 5$ down to zero: $2x + 7$, then $2$, then $0$.",
+        "Integrate $\\cos 2x$ the same number of times: $\\dfrac{\\sin 2x}{2}$, then $-\\dfrac{\\cos 2x}{4}$, then $-\\dfrac{\\sin 2x}{8}$.",
+        "Multiply along the diagonals with alternating signs: $\\left(x^{2} + 7x - 5\\right)\\dfrac{\\sin 2x}{2} + \\left(2x + 7\\right)\\dfrac{\\cos 2x}{4} - 2\\cdot\\dfrac{\\sin 2x}{8} + C$.",
+        "So the answer is $\\dfrac{\\left(x^{2} + 7x - 5\\right)\\sin 2x}{2} + \\dfrac{\\left(2x + 7\\right)\\cos 2x}{4} - \\dfrac{\\sin 2x}{4} + C$.",
+        "Check by differentiating: the $x^{2}$ and $x$ terms from the two products cancel against the derivative of the second product, and what remains is $\\left(x^{2} + 7x - 5\\right)\\cos 2x$, the integrand."
+      ]
+    },
+    {
       t: "ar",
       x: [
         "التكامل بالتجزئة يُستخدم عندما يكون المقدار حاصل ضرب دالتين مختلفتين في النوع: كثيرة حدود × دالة أسية، أو كثيرة حدود × جيب أو جيب تمام، أو لوغاريتم وحده، أو دالة مثلثية عكسية وحدها.",
