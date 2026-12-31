@@ -652,5 +652,79 @@ window.QUIZZES = {
       a: 0,
       e: "Subtracting the second equation from the first gives $x + 3 = 0$, so $x = -3$, and then $y = x - 2 = -5$. Check: $2(-3) - (-5) + 1 = 0$."
     }
+  ],
+  ch10: [
+    {
+      q: "The centre and radius of the circle $(x - 3)^2 + (y + 4)^2 = 25$ are:",
+      o: ["$(3, -4)$ and $r = 5$", "$(-3, 4)$ and $r = 5$", "$(3, -4)$ and $r = 25$", "$(-3, 4)$ and $r = 25$"],
+      a: 0,
+      e: "The brackets give the centre with the opposite signs, $(3, -4)$, and the right-hand side is $r^2 = 25$, so $r = 5$."
+    },
+    {
+      q: "The centre of the circle $x^2 + y^2 + 4x - 5y - 6 = 0$ is:",
+      o: ["$(2, -\\dfrac{5}{2})$", "$(-2, \\dfrac{5}{2})$", "$(-4, 5)$", "$(4, -5)$"],
+      a: 1,
+      e: "$2g = 4$ gives $g = 2$ and $2f = -5$ gives $f = -\\dfrac{5}{2}$, so the centre is $(-g, -f) = \\left(-2, \\dfrac{5}{2}\\right)$."
+    },
+    {
+      q: "The radius of that same circle $x^2 + y^2 + 4x - 5y - 6 = 0$ is:",
+      o: ["$\\dfrac{\\sqrt{65}}{2}$", "$\\dfrac{5}{2}$", "$\\sqrt{6}$", "$\\dfrac{\\sqrt{41}}{2}$"],
+      a: 0,
+      e: "$r = \\sqrt{g^2 + f^2 - c} = \\sqrt{4 + \\dfrac{25}{4} + 6} = \\sqrt{\\dfrac{65}{4}} = \\dfrac{\\sqrt{65}}{2}$."
+    },
+    {
+      q: "The first step in dealing with $2x^2 + 2y^2 + 8x - 10y - 12 = 0$ is to:",
+      o: ["Divide the whole equation by 2", "Divide only the $x$ terms by 2", "Take the constant term to the other side", "Complete the square in $x$ only"],
+      a: 0,
+      e: "The general form needs the coefficients of $x^2$ and $y^2$ equal to 1, so divide every term by 2: $x^2 + y^2 + 4x - 5y - 6 = 0$."
+    },
+    {
+      q: "The centre of the circle $x^2 + y^2 - 6x - 8y - 5 = 0$ is:",
+      o: ["$(-3, -4)$", "$(3, 4)$", "$(6, 8)$", "$(-6, -8)$"],
+      a: 1,
+      e: "$2g = -6$ gives $g = -3$ and $2f = -8$ gives $f = -4$, so the centre is $(-g, -f) = (3, 4)$."
+    },
+    {
+      q: "The circle with centre $(2, -2)$ passing through the centre of $x^2 + y^2 - 6x - 8y - 5 = 0$ has radius:",
+      o: ["$\\sqrt{37}$", "$\\sqrt{13}$", "$5$", "$\\sqrt{29}$"],
+      a: 0,
+      e: "That centre is $(3, 4)$, so $r = \\sqrt{(3 - 2)^2 + (4 + 2)^2} = \\sqrt{1 + 36} = \\sqrt{37}$."
+    },
+    {
+      q: "The radius of the circle $x^2 + y^2 + 6x - 10y + 29 = 0$ is:",
+      o: ["$\\sqrt{5}$", "$5$", "$\\sqrt{65}$", "$\\sqrt{29}$"],
+      a: 0,
+      e: "$g = 3$, $f = -5$, $c = 29$, so $r = \\sqrt{9 + 25 - 29} = \\sqrt{5}$."
+    },
+    {
+      q: "The line $2x + y = 4$ and the circle $x^2 + y^2 + 6x - 10y + 29 = 0$:",
+      o: ["The line is a tangent to the circle", "The line cuts the circle in two points", "The line misses the circle", "The line passes through the centre"],
+      a: 0,
+      e: "Centre $(-3, 5)$ and $r = \\sqrt{5}$; $d = \\dfrac{|2(-3) + 5 - 4|}{\\sqrt{5}} = \\dfrac{5}{\\sqrt{5}} = \\sqrt{5} = r$, so the line touches the circle."
+    },
+    {
+      q: "For which values of $k$ does the line $4x + 3y + k = 0$ touch the circle $x^2 + y^2 - 6x + 4y - 12 = 0$?",
+      o: ["$k = 19$ or $k = -31$", "$k = 19$ only", "$k = 31$ or $k = -19$", "$k = 6$ or $k = -6$"],
+      a: 0,
+      e: "Centre $(3, -2)$ and $r = 5$; tangency gives $\\dfrac{|6 + k|}{5} = 5$, so $|6 + k| = 25$ and $k = 19$ or $k = -31$."
+    },
+    {
+      q: "A straight line is a tangent to a circle exactly when:",
+      o: ["$d = r$", "$d > r$", "$d < r$", "$d = 0$"],
+      a: 0,
+      e: "$d$ is the perpendicular distance from the centre to the line. Equal to the radius means one common point, which is the definition of a tangent; $d < r$ gives two points and $d > r$ gives none."
+    },
+    {
+      q: "The radius of the circle $x^2 + y^2 - 2x + 4y - 4 = 0$ is:",
+      o: ["$3$", "$2$", "$\\sqrt{5}$", "$4$"],
+      a: 0,
+      e: "$g = -1$, $f = 2$, $c = -4$, so $r = \\sqrt{1 + 4 + 4} = 3$, with centre $(1, -2)$."
+    },
+    {
+      q: "The equation of the circle with centre at the origin and radius 4 is:",
+      o: ["$x^2 + y^2 = 16$", "$x^2 + y^2 = 4$", "$x^2 + y^2 = 8$", "$x^2 - y^2 = 16$"],
+      a: 0,
+      e: "With $h = k = 0$ the standard form is $x^2 + y^2 = r^2$, and $r^2 = 16$."
+    }
   ]
 };
