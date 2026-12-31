@@ -430,5 +430,79 @@ window.QUIZZES = {
       a: 0,
       e: "$\\left[\\sin^{-1}\\dfrac{x}{2}\\right]_{0}^{1} = \\sin^{-1}\\dfrac{1}{2} = \\dfrac{\\pi}{6}$."
     }
+  ],
+  ch7: [
+    {
+      q: "Find $\\begin{vmatrix} -3 & 5 \\\\ 2 & -3 \\end{vmatrix}$.",
+      o: ["$-1$", "$1$", "$-19$", "$19$"],
+      a: 0,
+      e: "$(-3)(-3) - (2)(5) = 9 - 10 = -1$."
+    },
+    {
+      q: "Find $\\begin{vmatrix} 2 & 1 & -1 \\\\ 3 & -2 & 0 \\\\ 4 & 3 & 1 \\end{vmatrix}$.",
+      o: ["$-24$", "$24$", "$-4$", "$12$"],
+      a: 0,
+      e: "Expanding along the first row: $2(-2) - 1(3) + (-1)(17) = -4 - 3 - 17 = -24$."
+    },
+    {
+      q: "Using Cramer's rule for $-3x + 5y = 7$ and $2x - 3y = 5$, find $x$.",
+      o: ["$46$", "$29$", "$-46$", "$-29$"],
+      a: 0,
+      e: "$\\Delta = -1$ and $\\Delta_x = -21 - 25 = -46$, so $x = \\dfrac{-46}{-1} = 46$."
+    },
+    {
+      q: "Using Cramer's rule for $2x + 3y = 7$ and $x - y = 1$, find $y$.",
+      o: ["$1$", "$2$", "$-1$", "$3$"],
+      a: 0,
+      e: "$\\Delta = -2 - 3 = -5$ and $\\Delta_y = 2 - 7 = -5$, so $y = \\dfrac{-5}{-5} = 1$."
+    },
+    {
+      q: "Using Cramer's rule for $x + 2y = 5$ and $3x + 4y = 11$, find $x$.",
+      o: ["$1$", "$2$", "$3$", "$-1$"],
+      a: 0,
+      e: "$\\Delta = 4 - 6 = -2$ and $\\Delta_x = 20 - 22 = -2$, so $x = \\dfrac{-2}{-2} = 1$."
+    },
+    {
+      q: "For $x + y + z = 6$, $2x - y + z = 3$, $x + 2y - z = 2$, find $z$.",
+      o: ["$1$", "$2$", "$3$", "$7$"],
+      a: 2,
+      e: "$\\Delta = 7$ and $\\Delta_z = 21$, so $z = \\dfrac{21}{7} = 3$."
+    },
+    {
+      q: "For $-3x + 5y = 7$ and $2x - 3y = 5$, what is $\\Delta_x$?",
+      o: ["$-46$", "$-29$", "$-1$", "$46$"],
+      a: 0,
+      e: "Replace the $x$-column with the constants: $\\begin{vmatrix} 7 & 5 \\\\ 5 & -3 \\end{vmatrix} = -21 - 25 = -46$."
+    },
+    {
+      q: "If $\\Delta = 0$ and $\\Delta_x \\neq 0$, the system has:",
+      o: ["Exactly one solution", "No solution", "Infinitely many solutions", "Exactly two solutions"],
+      a: 1,
+      e: "A zero coefficient determinant with a non-zero numerator contradicts itself: the equations describe parallel lines, so there is no solution."
+    },
+    {
+      q: "If $\\Delta = 0$ and $\\Delta_x = \\Delta_y = 0$, the system has:",
+      o: ["Exactly one solution", "No solution", "Infinitely many solutions", "Exactly two solutions"],
+      a: 2,
+      e: "All the determinants vanish, so one equation is a multiple of the other and every point on the line satisfies both."
+    },
+    {
+      q: "Find $\\begin{vmatrix} 1 & 2 \\\\ 3 & 4 \\end{vmatrix}$.",
+      o: ["$-2$", "$2$", "$10$", "$-10$"],
+      a: 0,
+      e: "$(1)(4) - (3)(2) = 4 - 6 = -2$."
+    },
+    {
+      q: "Find $\\begin{vmatrix} 1 & 1 & 1 \\\\ 2 & -1 & 1 \\\\ 1 & 2 & -1 \\end{vmatrix}$.",
+      o: ["$7$", "$-7$", "$1$", "$0$"],
+      a: 0,
+      e: "$1(1 - 2) - 1(-2 - 1) + 1(4 + 1) = -1 + 3 + 5 = 7$."
+    },
+    {
+      q: "For $x + y = 2$ and $2x + 2y = 5$, the system has:",
+      o: ["Exactly one solution", "No solution", "Infinitely many solutions", "Two solutions"],
+      a: 1,
+      e: "$\\Delta = 2 - 2 = 0$ and $\\Delta_x = 4 - 5 = -1 \\neq 0$, so the lines are parallel and there is no solution."
+    }
   ]
 };
