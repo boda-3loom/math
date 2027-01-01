@@ -823,3 +823,18 @@ i.ar{font-style:normal;font-family:"Cairo","Segoe UI",Tahoma,sans-serif}
   .dev-btn{align-self:stretch;justify-content:center}
   .dev-btn .dev-txt{align-items:center}
 }
+
+/* ---------- the course name at the very top of the home page ---------- */
+.course-name{
+  font-family:"Cairo","Segoe UI",Tahoma,sans-serif;
+  font-weight:800;font-size:clamp(26px,3.4vw,36px);
+  color:var(--teal-deep);text-align:center;
+  margin:6px 0 18px;line-height:1.4;letter-spacing:0;
+}
+.course-name:after{
+  content:"";display:block;width:64px;height:3px;border-radius:2px;
+  background:var(--gold);margin:10px auto 0;
+}
+@media (max-width:640px){
+  .course-name{font-size:26px;margin:4px 0 14px}
+}

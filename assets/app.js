@@ -398,6 +398,11 @@
   /* ---------- pages ---------- */
   function pageHome() {
     var frag = document.createDocumentFragment();
+    var courseName = el("div", "course-name");
+    courseName.setAttribute("dir", "rtl");
+    courseName.setAttribute("lang", "ar");
+    courseName.textContent = "( رياضة عامة )";
+    frag.appendChild(courseName);
     var hero = el("section", "hero");
     hero.innerHTML =
       '<span class="eyebrow">General Mathematics · four sections</span>' +
