@@ -778,7 +778,7 @@
     var head = el("div");
     head.innerHTML = '<h1 style="font-size:clamp(22px,3.4vw,30px);margin-bottom:6px">MCQ Questions</h1>' +
       '<div class="exam-sub">Multiple choice · ' + EXAM.length + ' questions · one mark each</div>' +
-      '<p style="color:#3d534f;margin:0 0 14px">' + EXAM.length + ' multiple choice questions on the whole course, spread over the four sections. Answer what you know and leave the rest, then press "Check my answers" to see your score and the breakdown by section.</p>' +
+      '<p style="color:#3d534f;margin:0 0 14px">' + EXAM.length + ' multiple choice questions on the whole course, spread over the four sections. Each question marks itself the moment you pick an option: your choice turns green if it is right and red if it is wrong, the correct option is shown, and the reason appears underneath. Then press "Check my answers" for your score and the breakdown by section.</p>' +
       '<p style="color:#3d534f;margin:0 0 14px">There is <b>no time limit</b>. Nothing is handed in until you press "Check my answers" yourself, and your answers are saved on this device, so you can stop and come back to it later.</p>';
     shell.appendChild(head);
 
@@ -815,11 +815,17 @@
     shell.appendChild(list);
 
     function refresh() {
-      var n = Object.keys(examState.answers).length;
-      meta.textContent = n + " of " + EXAM.length;
+      var n = 0, ok = 0;
+      EXAM.forEach(function (q, i) {
+        if (examState.answers[i] != null) { n++; if (examState.answers[i] === q.a) ok++; }
+      });
+      meta.textContent = n + " of " + EXAM.length + (n ? " · " + ok + " correct" : "");
       fill.style.width = (n / EXAM.length * 100) + "%";
       Array.prototype.forEach.call(nav.children, function (a, i) {
-        if (examState.answers[i] != null) a.classList.add("ans"); else a.classList.remove("ans");
+        var v = examState.answers[i];
+        a.classList.toggle("ans", v != null);
+        a.classList.toggle("ok", v != null && v === EXAM[i].a);
+        a.classList.toggle("bad", v != null && v !== EXAM[i].a);
       });
     }
 
@@ -828,22 +834,40 @@
       item.id = "q" + (qi + 1);
       item.appendChild(el("div", "qtxt", '<span class="qn">' + (qi + 1) + ".</span>" + fmt(q.q)));
       var box = el("div", "opts");
+      var exp = el("div", "exp");
+
+      /* one answer per question, marked the moment it is picked,
+         exactly like the questions inside the topics */
+      function paint(chosen) {
+        Array.prototype.forEach.call(box.children, function (c, ci) {
+          c.disabled = true;
+          c.classList.remove("sel");
+          if (ci === q.a) c.classList.add("correct");
+          else if (ci === chosen) c.classList.add("wrong");
+        });
+        var right = chosen === q.a;
+        exp.classList.toggle("bad", !right);
+        exp.innerHTML = (right ? "<b>Correct ✓</b>" : "<b>The correct answer is " + OPT_LETTER[q.a] + "</b> — " + fmt(q.o[q.a])) +
+          (q.e ? '<div class="exam-why">' + fmt(q.e) + "</div>" : "");
+        exp.classList.add("show");
+      }
+
       q.o.forEach(function (text, oi) {
         var b = el("button", "opt");
         b.type = "button";
         b.innerHTML = '<span class="tag">' + OPT_LETTER[oi] + "</span><span>" + fmt(text) + "</span>";
-        if (examState.answers[qi] === oi) b.classList.add("sel");
         b.addEventListener("click", function () {
-          if (examState.submitted) return;
+          if (examState.answers[qi] != null) return;
           examState.answers[qi] = oi;
           saveAnswers(examState.answers);
-          Array.prototype.forEach.call(box.children, function (c) { c.classList.remove("sel"); });
-          b.classList.add("sel");
+          paint(oi);
           refresh();
         });
         box.appendChild(b);
       });
       item.appendChild(box);
+      item.appendChild(exp);
+      if (examState.answers[qi] != null) paint(examState.answers[qi]);
       list.appendChild(item);
     });
 

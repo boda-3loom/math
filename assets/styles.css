@@ -838,3 +838,9 @@ i.ar{font-style:normal;font-family:"Cairo","Segoe UI",Tahoma,sans-serif}
 @media (max-width:640px){
   .course-name{font-size:26px;margin:4px 0 14px}
 }
+
+/* ---------- MCQ paper: each question marks itself ---------- */
+.navigator a.ok{background:var(--green-soft);border-color:#b7ddc4;color:#1f6b3f}
+.navigator a.bad{background:var(--rose-soft);border-color:#efd0cc;color:#8c2c22}
+.exam-why{margin-top:6px;font-size:14px;line-height:1.65}
+.exp .exam-why{color:inherit}
