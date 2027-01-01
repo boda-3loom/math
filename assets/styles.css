@@ -219,7 +219,8 @@ table.data tr:nth-child(even) td{background:#fbfaf6}
 .quiz-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
 .quiz-head h3{margin:0;font-size:20px;color:var(--teal-deep)}
 .quiz-head .count{font-size:13.5px;color:var(--ink-soft);background:var(--paper);border:1px solid var(--line);padding:4px 12px;border-radius:999px}
-.qitem{padding:18px 0;border-top:1px dashed var(--line)}
+.qitem{padding:18px 0;border-top:1px dashed var(--line);scroll-margin-top:90px}
+@media (max-width:760px){.qitem{scroll-margin-top:150px}}
 .qitem:first-of-type{border-top:0}
 .qitem .qtxt{font-weight:700;margin-bottom:12px;font-size:16.5px;line-height:1.65}
 .qitem .qtxt .qn{color:var(--teal);margin-inline-end:6px}
