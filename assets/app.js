@@ -193,12 +193,10 @@
         if (v != null && v !== q.a) out.push({ src: (sec ? sec.en : "") + " · " + t.en, q: q, given: v });
       });
     });
-    if (loadSubmitted()) {
-      var ea = loadAnswers();
-      EXAM.forEach(function (q, i) {
-        if (ea[i] != null && ea[i] !== q.a) out.push({ src: "MCQ Questions", q: q, given: ea[i] });
-      });
-    }
+    var ea = loadAnswers();
+    EXAM.forEach(function (q, i) {
+      if (ea[i] != null && ea[i] !== q.a) out.push({ src: "MCQ Questions", q: q, given: ea[i] });
+    });
     return out;
   }
 
