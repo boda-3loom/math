@@ -5,8 +5,7 @@
            {blocks:[ ... ]}           content written for this topic
    quiz:   {ch:"ch5", qs:[3,4,5]}     question indices from quizzes.js
    Topics that are not lines on his list sit inside the section that needs them
-   (limits and the second derivative in differentiation, the ellipse and the
-   hyperbola in geometry). The trigonometric identities are not a topic: they
+   (limits and the second derivative in differentiation). The trigonometric identities are not a topic: they
    live on the formulas page, and trigReference says which blocks go there.  */
 window.STRUCTURE = {
   "sections": [
@@ -746,7 +745,7 @@ window.STRUCTURE = {
       "id": "geo",
       "en": "Geometry",
       "ar": "الهندسة",
-      "lede": "The pair of lines, the circle, the parabola, and the ellipse and hyperbola beyond them.",
+      "lede": "The pair of lines, the circle, and the parabola.",
       "topics": [
         {
           "id": "geo-pairlines",
@@ -840,29 +839,6 @@ window.STRUCTURE = {
                 6,
                 7,
                 8
-              ]
-            }
-          ]
-        },
-        {
-          "id": "x-ellipse",
-          "en": "Ellipse and hyperbola",
-          "ar": "القطع الناقص والزائد",
-          "intro": "The two conics the course list stops short of, with their centres, foci, axes, eccentricity and asymptotes.",
-          "parts": [
-            {
-              "ch": "ch11",
-              "from": 19,
-              "to": 34
-            }
-          ],
-          "quiz": [
-            {
-              "ch": "ch11",
-              "qs": [
-                9,
-                10,
-                11
               ]
             }
           ]
